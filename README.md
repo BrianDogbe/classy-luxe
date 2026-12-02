@@ -1,8 +1,17 @@
-# Classy Luxe — The Scent of Elegance
+<img width="1919" height="896" alt="Screenshot 2026-12-02 215432" src="https://github.com/user-attachments/assets/6d49200d-3e88-4de3-a8ba-9a20365074ac" /># Classy Luxe — The Scent of Elegance
 
 Online store and business dashboard for **Classy Luxe**, a fragrance retailer in Alhaji Lapaz, Accra, Ghana.
 
 **Stack:** Next.js 15 (App Router) · TypeScript · React 19 · Tailwind CSS v4 · Framer Motion · Supabase (PostgreSQL, Auth, Storage) · Paystack · Vercel · GitHub
+
+## Screenshots
+
+<img width="1919" height="896" alt="Screenshot 2026-12-02 215401" src="https://github.com/user-attachments/assets/8123b14a-b2a5-4268-8e1a-94546b773137" />
+<img width="1919" height="899" alt="Screenshot 2026-12-02 215419" src="https://github.com/user-attachments/assets/3f06eb9b-7dba-4906-b6e6-8cff3145b446" />
+<img width="1919" height="896" alt="Screenshot 2026-12-02 215432" src="https://github.com/user-attachments/assets/79735484-449e-4a7c-a8ae-975d31f948ae" />
+<img width="1919" height="895" alt="Screenshot 2026-12-02 215531" src="https://github.com/user-attachments/assets/cdababa8-61b1-416f-90a5-d31aeeda4ec3" />
+<img width="1919" height="896" alt="Screenshot 2026-12-02 215446" src="https://github.com/user-attachments/assets/bb88ffc8-0987-444b-979d-d76adaa2ac76" />
+
 
 > **Why the move from GitHub Pages?** The old site was one static HTML file with the products written into the code. Saving orders, an admin login, stock control and verified payments all need a server and a database, and GitHub Pages can't run either. This app runs on Vercel instead. **Keep the old GitHub Pages site live until this app is set up and tested.**
 
