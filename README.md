@@ -13,7 +13,7 @@ Online store and business dashboard for **Classy Luxe**, a fragrance retailer in
 | Part | Status |
 |---|---|
 | Database: schema, security rules, functions, seed data | **Tested** on PostgreSQL 16: migrations apply cleanly, and the role, payment, stock and review rules were each checked with test queries |
-| Next.js app (storefront + admin) | **Written, not yet built.** The development environment couldn't install packages, so `npm run build` hasn't been run. Expect possibly a few small TypeScript or lint fixes on the first build |
+| Next.js app (storefront + admin) | **Built and deployed** for client review. Still in progress |
 | Paystack | Built to Paystack's documented API. **Not tested against Paystack**, because no keys were available. Test with `sk_test_…` keys before going live |
 
 ---
