@@ -153,14 +153,6 @@ npm run dev                  # http://localhost:3000  ·  admin: /admin
 - [ ] Record a MoMo payment; mark an order delivered; submit a review with that order number; approve it
 - [ ] Paystack test payment (if used)
 
-## Content to confirm before launch
-- **Product photos:** the seed links to the photos the old site used. Most are hosted on Pinterest and one is from another retailer's site. They may not show your actual stock. Upload your own photos in Admin → Products, then remove those hosts from `next.config.ts`.
-- **Mousuf** is listed twice: GH₵ 180, and GH₵ 550 ("burlap pouch edition", no photo). Both were on the old site. Confirm or edit.
-- **Product categories:** Body Splash, Oil Perfumes, Deodorants, Diffusers, Hand Cream, Mini Wipes and Petal Paper Soap had no product listings. Add products in the admin; until then their pages invite customers to enquire on WhatsApp.
-- **Testimonials** (`src/lib/site.ts`) come from the old site, but they mention fragrances that aren't in the catalogue (Midnight Royale, Rose Mystique, Oud Noir Prestige, Golden Hour, Emperor's Reserve). Confirm they're genuine, or remove them. New reviews come only from verified orders.
-- **Homepage figures:** "50+ fragrances / 500+ happy clients" come from the old site. Edit them in `src/app/(store)/page.tsx` if needed.
-- **Policies:** write your privacy, terms and returns policies in Admin → Settings.
-- **Stock tracking** starts off for every size, because no stock figures existed. Turn it on in Admin → Inventory.
 
 ## Project structure
 ```
