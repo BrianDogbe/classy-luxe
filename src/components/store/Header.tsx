@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BagIcon } from './Icons';
 import { WaLink } from './WaLink';
 import { ShopLink } from './ShopLink';
@@ -20,15 +20,22 @@ const NAV = [
 export function Header() {
   const pathname = usePathname();
   // Pages that open with a dark full-height hero get a see-through header at the top
-  const overHero = pathname === '/' || pathname === '/about';
+  // When the home page is pre-built, Next reports its path as "/index", so treat that as the home page too
+  const page = !pathname || pathname === '/index' ? '/' : pathname;
+  const overHero = page === '/' || page === '/about';
   const [solid, setSolid] = useState(!overHero);
   const [menu, setMenu] = useState(false);
   const { count, openDrawer, bump, settings } = useStore();
 
+  const headerRef = useRef<HTMLElement>(null);
+
   useEffect(() => {
-    if (!overHero) { setSolid(true); return; }
+    // Also set the class directly: if the pre-built page was saved with the wrong look,
+    // React keeps that saved class on load, and this puts it right straight away
+    const apply = (v: boolean) => { setSolid(v); headerRef.current?.classList.toggle('solid', v); };
+    if (!overHero) { apply(true); return; }
     // Turn solid the moment the page starts scrolling
-    const onScroll = () => setSolid(window.scrollY > 4);
+    const onScroll = () => apply(window.scrollY > 4);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -48,7 +55,7 @@ export function Header() {
 
   return (
     <>
-      <header className={`site-header${solid ? ' solid' : ''}`}>
+      <header ref={headerRef} className={`site-header${solid ? ' solid' : ''}`}>
         <div className="header-inner">
           <button className="icon-btn menu-btn" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} aria-controls="mobileNav" onClick={() => setMenu((m) => !m)}>
             <span /><span />
