@@ -24,8 +24,7 @@ export async function updateSession(request: NextRequest) {
 
   const { data: { user } } = await supabase.auth.getUser();
   const path = request.nextUrl.pathname;
-  // /admin/welcome is where invitation emails land; it signs the person in itself.
-  if (path.startsWith('/admin') && !path.startsWith('/admin/login') && !path.startsWith('/admin/welcome') && !user) {
+  if (path.startsWith('/admin') && !path.startsWith('/admin/login') && !user) {
     const login = request.nextUrl.clone();
     login.pathname = '/admin/login';
     login.search = '';
