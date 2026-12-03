@@ -8,11 +8,14 @@ Online store and business dashboard for **Classy Luxe**, a fragrance retailer in
 ## Screenshots
 
 
-<img width="1919" height="896" alt="classy-luxe-1-home" src="https://github.com/user-attachments/assets/5bf4aeff-a98f-448a-83b1-3a557c7e9fc1" />
-<img width="1919" height="896" alt="classy-luxe-5-why-classy-luxe" src="https://github.com/user-attachments/assets/c18f72b7-6676-40fc-9317-a3c347a37a8d" />
-<img width="1919" height="846" alt="classy-luxe-4-shop" src="https://github.com/user-attachments/assets/94c495ab-f10a-444e-b644-b9e04a471085" />
-<img width="1918" height="898" alt="classy-luxe-2-collections" src="https://github.com/user-attachments/assets/73ef6f14-c20e-4b8c-87d2-6c2cb9c77e79" />
-<img width="1919" height="899" alt="classy-luxe-3-bestsellers" src="https://github.com/user-attachments/assets/5000511d-3078-4116-b555-86647619b28c" />
+<img width="1919" height="896" alt="classy-luxe-1-home_1" src="https://github.com/user-attachments/assets/8e28889c-ebcf-4b7b-8c31-63a5fba1c2c6" />
+<img width="1919" height="895" alt="classy-luxe-2-collections_1" src="https://github.com/user-attachments/assets/61a727cf-2468-497e-afc3-78daaf7f120d" />
+<img width="1919" height="895" alt="classy-luxe-3-bestsellers_1" src="https://github.com/user-attachments/assets/e503f43f-9784-492a-93e2-efa2e6d8401f" />
+<img width="1917" height="892" alt="classy-luxe-4-shop_1" src="https://github.com/user-attachments/assets/90292ab7-54df-4590-9392-2dee623290f0" />
+<img width="1919" height="891" alt="classy-luxe-5-product-page" src="https://github.com/user-attachments/assets/8740e66b-058e-403c-abf3-a138db38655a" />
+<img width="1919" height="895" alt="classy-luxe-6-why-classy-luxe" src="https://github.com/user-attachments/assets/971af4ed-51fe-4f4a-b4cb-02f614c426f0" />
+
+
 
 **Admin dashboard**
 
