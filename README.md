@@ -12,7 +12,7 @@ Online store and business dashboard for **Classy Luxe**, a fragrance retailer in
 <img width="1919" height="895" alt="classy-luxe-2-collections_1" src="https://github.com/user-attachments/assets/61a727cf-2468-497e-afc3-78daaf7f120d" />
 <img width="1919" height="895" alt="classy-luxe-3-bestsellers_1" src="https://github.com/user-attachments/assets/e503f43f-9784-492a-93e2-efa2e6d8401f" />
 <img width="1917" height="892" alt="classy-luxe-4-shop_1" src="https://github.com/user-attachments/assets/90292ab7-54df-4590-9392-2dee623290f0" />
-<img width="1919" height="891" alt="classy-luxe-5-product-page" src="https://github.com/user-attachments/assets/8740e66b-058e-403c-abf3-a138db38655a" />
+<img width="1919" height="887" alt="classy-luxe-5-product-page_1" src="https://github.com/user-attachments/assets/856baca2-d7cd-456c-b5f7-2dfb6c8b4f91" />
 <img width="1919" height="895" alt="classy-luxe-6-why-classy-luxe" src="https://github.com/user-attachments/assets/971af4ed-51fe-4f4a-b4cb-02f614c426f0" />
 
 
