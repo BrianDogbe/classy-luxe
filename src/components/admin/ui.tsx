@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { FlashMessage } from './FlashMessage';
 
 /** Gold "+ Add …" button used at the top of admin pages. */
 export const btnAdd = 'inline-flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gold pl-4 pr-5 text-[.7rem] font-medium uppercase leading-none tracking-[.16em] text-ink shadow-[0_6px_18px_rgba(156,124,64,.25)] transition-colors hover:bg-gold-light';
@@ -28,11 +29,8 @@ export function PageHead({ title, sub, action }: { title: string; sub?: string; 
 
 export function Flash({ ok, error }: { ok?: string; error?: string }) {
   if (!ok && !error) return null;
-  return (
-    <p role={error ? 'alert' : 'status'} className={`mb-6 rounded-xl border px-4 py-3 text-sm ${error ? 'border-danger/30 bg-danger/5 text-danger' : 'border-whatsapp/30 bg-whatsapp/5 text-whatsapp'}`}>
-      {error || ok}
-    </p>
-  );
+  // A fresh key on every server render, so saving twice in a row shows the message again
+  return <FlashMessage key={`${error || ok}-${Date.now()}`} message={(error || ok)!} error={!!error} />;
 }
 
 export function Card({ children, className = '' }: { children: React.ReactNode; className?: string }) {

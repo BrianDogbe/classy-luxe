@@ -6,7 +6,7 @@ import { money } from '@/lib/money';
 
 const NAMES: Record<string, string> = {
   orders: 'Orders', customers: 'Customers', inventory: 'Inventory', products: 'Products', categories: 'Categories',
-  reviews: 'Reviews', delivery: 'Delivery fees', settings: 'Settings', team: 'Team', new: 'New'
+  reviews: 'Reviews', delivery: 'Delivery fees', settings: 'Settings', account: 'My account', new: 'New'
 };
 
 type Today = { orders: number; value: number; paid: number };

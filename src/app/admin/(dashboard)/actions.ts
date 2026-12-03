@@ -6,8 +6,6 @@ import { z } from 'zod';
 import { back, requireAdmin } from '@/lib/admin';
 import { cedisToPesewas } from '@/lib/money';
 import { ALLOWED_IMAGE_TYPES, MAX_IMAGE_BYTES, categorySchema, productSchema, settingsSchema } from '@/lib/validation';
-import { createServiceClient } from '@/lib/supabase/service';
-import { publicEnv } from '@/lib/env';
 import { log } from '@/lib/log';
 
 const BUCKET = 'product-images';
@@ -349,50 +347,6 @@ export async function saveSettings(formData: FormData) {
   log.info('admin.settings_saved', { by: user.id });
   refreshStore();
   back('/admin/settings', 'ok', 'Settings saved — the website is updated');
-}
-
-/* ───────────────────────────── Team (owner only) ───────────────────────────── */
-
-const roleSchema = z.enum(['owner', 'manager', 'staff']);
-
-/** Invite a new administrator by email. Supabase sends them a link to set their password. */
-export async function inviteAdmin(formData: FormData) {
-  const { user } = await requireAdmin('owner');
-  const email = z.string().trim().toLowerCase().email().safeParse(formData.get('email'));
-  const role = roleSchema.safeParse(formData.get('role'));
-  const name = String(formData.get('displayName') || '').trim().slice(0, 80) || null;
-  if (!email.success || !role.success) back('/admin/team', 'error', 'Enter a valid email and role');
-  // Service role is required to create auth users; used only after the owner check above.
-  const service = createServiceClient();
-  const { data, error } = await service.auth.admin.inviteUserByEmail(email.data, { redirectTo: `${publicEnv.siteUrl}/admin/login` });
-  if (error || !data.user) back('/admin/team', 'error', error?.message || 'Could not send the invitation');
-  const { error: insErr } = await service.from('admins').insert({ user_id: data.user.id, role: role.data, display_name: name, invited_by: user.id });
-  if (insErr) back('/admin/team', 'error', insErr.code === '23505' ? 'That person is already an admin.' : dbMessage(insErr));
-  log.info('admin.invited', { role: role.data, by: user.id });
-  back('/admin/team', 'ok', `Invitation sent to ${email.data}`);
-}
-
-export async function updateAdmin(formData: FormData) {
-  const { supabase, user } = await requireAdmin('owner');
-  const target = String(formData.get('userId'));
-  const role = roleSchema.safeParse(formData.get('role'));
-  const isActive = formData.get('isActive') === 'on';
-  if (!uuid.safeParse(target).success || !role.success) back('/admin/team', 'error', 'Invalid request');
-  const { error } = await supabase.from('admins').update({ role: role.data, is_active: isActive }).eq('user_id', target);
-  if (error) back('/admin/team', 'error', dbMessage(error));
-  log.info('admin.updated', { target, role: role.data, isActive, by: user.id });
-  back('/admin/team', 'ok', 'Team member updated');
-}
-
-export async function removeAdmin(formData: FormData) {
-  const { supabase, user } = await requireAdmin('owner');
-  const target = String(formData.get('userId'));
-  if (!uuid.safeParse(target).success) back('/admin/team', 'error', 'Invalid request');
-  if (target === user.id) back('/admin/team', 'error', 'You cannot remove yourself.');
-  const { error } = await supabase.from('admins').delete().eq('user_id', target);
-  if (error) back('/admin/team', 'error', dbMessage(error));
-  log.info('admin.removed', { target, by: user.id });
-  back('/admin/team', 'ok', 'Admin access removed (their login still exists in Supabase Auth and can be deleted there).');
 }
 
 /* ───────────────────────────── Delivery fees ───────────────────────────── */

@@ -48,11 +48,9 @@ export function AccountMenu({ name, role }: { name: string; role: AdminRole }) {
 
           <div className="mt-1.5 space-y-0.5">
             <MenuLink href="/" external onClick={() => setOpen(false)} icon={<><path d="M14 4h6v6M20 4l-9 9" /><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></>}>View store</MenuLink>
+            <MenuLink href="/admin/account" onClick={() => setOpen(false)} icon={<><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></>}>My account</MenuLink>
             {role !== 'staff' && (
               <MenuLink href="/admin/settings" onClick={() => setOpen(false)} icon={<><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" /></>}>Settings</MenuLink>
-            )}
-            {role === 'owner' && (
-              <MenuLink href="/admin/team" onClick={() => setOpen(false)} icon={<><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></>}>Team</MenuLink>
             )}
           </div>
 
