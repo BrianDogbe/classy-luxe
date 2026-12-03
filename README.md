@@ -1,8 +1,18 @@
-# Classy Luxe — The Scent of Elegance
-
 Online store and business dashboard for **Classy Luxe**, a fragrance retailer in Alhaji Lapaz, Accra, Ghana.
 
 **Stack:** Next.js 15 (App Router) · TypeScript · React 19 · Tailwind CSS v4 · Framer Motion · Supabase (PostgreSQL, Auth, Storage) · Paystack · Vercel · GitHub
+
+## Screenshots
+
+
+<img width="1919" height="896" alt="classy-luxe-1-home" src="https://github.com/user-attachments/assets/5bf4aeff-a98f-448a-83b1-3a557c7e9fc1" />
+<img width="1919" height="896" alt="classy-luxe-5-why-classy-luxe" src="https://github.com/user-attachments/assets/c18f72b7-6676-40fc-9317-a3c347a37a8d" />
+<img width="1919" height="846" alt="classy-luxe-4-shop" src="https://github.com/user-attachments/assets/94c495ab-f10a-444e-b644-b9e04a471085" />
+<img width="1918" height="898" alt="classy-luxe-2-collections" src="https://github.com/user-attachments/assets/73ef6f14-c20e-4b8c-87d2-6c2cb9c77e79" />
+<img width="1919" height="899" alt="classy-luxe-3-bestsellers" src="https://github.com/user-attachments/assets/5000511d-3078-4116-b555-86647619b28c" />
+
+
+
 
 > **Why the move from GitHub Pages?** The old site was one static HTML file with the products written into the code. Saving orders, an admin login, stock control and verified payments all need a server and a database, and GitHub Pages can't run either. This app runs on Vercel instead. **Keep the old GitHub Pages site live until this app is set up and tested.**
 
@@ -13,7 +23,7 @@ Online store and business dashboard for **Classy Luxe**, a fragrance retailer in
 | Part | Status |
 |---|---|
 | Database: schema, security rules, functions, seed data | **Tested** on PostgreSQL 16: migrations apply cleanly, and the role, payment, stock and review rules were each checked with test queries |
-| Next.js app (storefront + admin) | **Written, not yet built.** The development environment couldn't install packages, so `npm run build` hasn't been run. Expect possibly a few small TypeScript or lint fixes on the first build |
+| Next.js app (storefront + admin) | **Built and deployed** for client review. Still in progress |
 | Paystack | Built to Paystack's documented API. **Not tested against Paystack**, because no keys were available. Test with `sk_test_…` keys before going live |
 
 ---
@@ -143,14 +153,6 @@ npm run dev                  # http://localhost:3000  ·  admin: /admin
 - [ ] Record a MoMo payment; mark an order delivered; submit a review with that order number; approve it
 - [ ] Paystack test payment (if used)
 
-## Content to confirm before launch
-- **Product photos:** the seed links to the photos the old site used. Most are hosted on Pinterest and one is from another retailer's site. They may not show your actual stock. Upload your own photos in Admin → Products, then remove those hosts from `next.config.ts`.
-- **Mousuf** is listed twice: GH₵ 180, and GH₵ 550 ("burlap pouch edition", no photo). Both were on the old site. Confirm or edit.
-- **Product categories:** Body Splash, Oil Perfumes, Deodorants, Diffusers, Hand Cream, Mini Wipes and Petal Paper Soap had no product listings. Add products in the admin; until then their pages invite customers to enquire on WhatsApp.
-- **Testimonials** (`src/lib/site.ts`) come from the old site, but they mention fragrances that aren't in the catalogue (Midnight Royale, Rose Mystique, Oud Noir Prestige, Golden Hour, Emperor's Reserve). Confirm they're genuine, or remove them. New reviews come only from verified orders.
-- **Homepage figures:** "50+ fragrances / 500+ happy clients" come from the old site. Edit them in `src/app/(store)/page.tsx` if needed.
-- **Policies:** write your privacy, terms and returns policies in Admin → Settings.
-- **Stock tracking** starts off for every size, because no stock figures existed. Turn it on in Admin → Inventory.
 
 ## Project structure
 ```
