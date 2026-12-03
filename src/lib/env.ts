@@ -11,7 +11,5 @@ export const publicEnv = {
 };
 
 export const serverEnv = {
-  serviceRoleKey: () => required('SUPABASE_SERVICE_ROLE_KEY', process.env.SUPABASE_SERVICE_ROLE_KEY),
-  paystackSecret: () => process.env.PAYSTACK_SECRET_KEY || '',
-  paystackEnabled: () => Boolean(process.env.PAYSTACK_SECRET_KEY)
+  serviceRoleKey: () => required('SUPABASE_SERVICE_ROLE_KEY', process.env.SUPABASE_SERVICE_ROLE_KEY)
 };

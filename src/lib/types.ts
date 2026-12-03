@@ -3,7 +3,7 @@ export type Badge = 'Bestseller' | 'New Arrival' | 'Popular';
 export type OrderStatus = 'pending' | 'confirmed' | 'processing' | 'ready_for_delivery' | 'out_for_delivery' | 'delivered' | 'cancelled';
 export type AdminRole = 'owner' | 'manager' | 'staff';
 export type PaymentStatus = 'unpaid' | 'pending' | 'paid' | 'failed' | 'refunded';
-export type PaymentMethod = 'whatsapp' | 'paystack';
+export type PaymentMethod = 'whatsapp';
 export type DeliveryOption = 'gctu' | 'accra' | 'region';
 
 export interface Category {

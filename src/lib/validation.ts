@@ -32,8 +32,6 @@ export const checkoutSchema = z
     region: z.string().trim().max(60).optional().default(''),
     location: z.string().trim().min(3, 'Please tell us where to deliver').max(300),
     notes: z.string().trim().max(1000).optional().default(''),
-    payment: z.enum(['whatsapp', 'paystack']),
-    email: z.string().trim().max(160).optional().default(''),
     website: z.string().max(0).optional().default(''), // honeypot: must stay empty
     items: z
       .array(z.object({ variantId: z.string().uuid(), quantity: z.number().int().min(1).max(20) }))
@@ -42,8 +40,6 @@ export const checkoutSchema = z
   })
   .superRefine((v, ctx) => {
     if (v.delivery === 'region' && !v.region) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['region'], message: 'Please choose a region' });
-    if (v.payment === 'paystack' && !z.string().email().safeParse(v.email).success)
-      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['email'], message: 'Paystack needs an email address for your receipt' });
   });
 
 export type CheckoutInput = z.input<typeof checkoutSchema>;

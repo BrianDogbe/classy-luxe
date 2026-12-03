@@ -272,7 +272,7 @@ export async function updateOrderDetails(formData: FormData) {
   back(`/admin/orders/${id}`, 'ok', 'Order updated');
 }
 
-/** Record money received outside Paystack (e.g. MoMo sent after a WhatsApp order). */
+/** Record money received for an order (e.g. MoMo sent after a WhatsApp order). */
 export async function recordPayment(formData: FormData) {
   const { supabase } = await requireAdmin();
   const id = String(formData.get('orderId'));
@@ -296,7 +296,7 @@ export async function markRefunded(formData: FormData) {
   if (error) back(`/admin/orders/${id}`, 'error', /NOT_PAID/.test(error.message) ? 'Only paid orders can be refunded.' : dbMessage(error));
   log.info('admin.order_refunded', { order: id });
   revalidatePath('/admin');
-  back(`/admin/orders/${id}`, 'ok', 'Order marked as refunded. Remember to return the money through Paystack or MoMo.');
+  back(`/admin/orders/${id}`, 'ok', 'Order marked as refunded. Remember to return the money through MoMo.');
 }
 
 /* ───────────────────────────── Reviews ───────────────────────────── */

@@ -14,7 +14,6 @@ interface StoreCtx {
   settings: StoreSettings;
   products: Product[];
   deliveryRates: DeliveryRate[];
-  paystackEnabled: boolean;
   lines: ResolvedLine[];
   count: number;
   subtotal: number;
@@ -34,8 +33,8 @@ const Ctx = createContext<StoreCtx | null>(null);
 const KEY = 'classyluxe.cart.v2';
 export const MAX_QTY = 20;
 
-export function StoreProvider({ settings, products, deliveryRates, paystackEnabled, children }: {
-  settings: StoreSettings; products: Product[]; deliveryRates: DeliveryRate[]; paystackEnabled: boolean; children: React.ReactNode;
+export function StoreProvider({ settings, products, deliveryRates, children }: {
+  settings: StoreSettings; products: Product[]; deliveryRates: DeliveryRate[]; children: React.ReactNode;
 }) {
   const [items, setItems] = useState<CartLine[]>([]);
   const [loaded, setLoaded] = useState(false);
@@ -92,7 +91,6 @@ export function StoreProvider({ settings, products, deliveryRates, paystackEnabl
     settings,
     products,
     deliveryRates,
-    paystackEnabled,
     lines,
     count: lines.reduce((n, l) => n + l.quantity, 0),
     subtotal: lines.reduce((n, l) => n + l.lineTotal, 0),

@@ -95,7 +95,7 @@ export default async function OrdersPage({ searchParams }: Props) {
             <div>
               <p className="text-[.66rem] uppercase tracking-[.26em] text-gold-deep">Sales</p>
               <h1 className="mt-1 font-serif text-[clamp(2rem,3.2vw,2.8rem)] font-light leading-none">Orders</h1>
-              <p className="mt-2 text-sm text-muted">Every order from WhatsApp and Paystack checkout, newest first.</p>
+              <p className="mt-2 text-sm text-muted">Every order from WhatsApp checkout, newest first.</p>
             </div>
             {search}
           </div>
@@ -157,7 +157,7 @@ export default async function OrdersPage({ searchParams }: Props) {
                 <div className="flex flex-wrap items-center gap-1.5">
                   <Badge tone={statusTone(o.status)}>{label(o.status)}</Badge>
                   <Badge tone={statusTone(o.payment_status)}>{o.payment_status}</Badge>
-                  <span className="w-full text-[.7rem] capitalize text-muted">{o.payment_method === 'paystack' ? 'Paystack' : 'WhatsApp'}</span>
+                  <span className="w-full text-[.7rem] capitalize text-muted">WhatsApp</span>
                 </div>
                 <div className="flex justify-end lg:w-28">
                   <Link href={`/admin/orders/${o.id}`} className="group inline-flex items-center gap-1.5 whitespace-nowrap text-xs text-muted hover:text-gold-deep">View <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span></Link>

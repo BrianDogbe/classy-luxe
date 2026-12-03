@@ -154,11 +154,10 @@ export function CartDrawer() {
 }
 
 function Checkout({ onDone }: { onDone: (r: Extract<CheckoutResult, { ok: true }>) => void }) {
-  const { lines, subtotal, deliveryRates, paystackEnabled } = useStore();
+  const { lines, subtotal, deliveryRates } = useStore();
   const saved = typeof window !== 'undefined' ? safeRead() : {};
   const [delivery, setDelivery] = useState<DeliveryOption>((saved.delivery as DeliveryOption) || 'accra');
   const [region, setRegion] = useState<string>(saved.region || REGIONS[0]);
-  const [payment, setPayment] = useState<'whatsapp' | 'paystack'>('whatsapp');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState('');
   const [pending, start] = useTransition();
@@ -166,8 +165,6 @@ function Checkout({ onDone }: { onDone: (r: Extract<CheckoutResult, { ok: true }
 
   const rate = deliveryRates.find((r) => r.option === delivery && (delivery !== 'region' || r.region === region));
   const fee = delivery === 'gctu' ? (rate?.feePesewas ?? 0) : rate?.feePesewas ?? null;
-  const canPayOnline = paystackEnabled && fee !== null;
-  const pay = canPayOnline ? payment : 'whatsapp';
 
   function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -175,16 +172,14 @@ function Checkout({ onDone }: { onDone: (r: Extract<CheckoutResult, { ok: true }
     const input = {
       name: String(fd.get('name') || ''),
       phone: String(fd.get('phone') || ''),
-      email: String(fd.get('email') || ''),
       delivery,
       region: delivery === 'region' ? region : '',
       location: String(fd.get('location') || ''),
       notes: String(fd.get('notes') || ''),
       website: String(fd.get('website') || ''),
-      payment: pay,
       items: lines.map((l) => ({ variantId: l.variantId, quantity: l.quantity }))
     };
-    typedDetails = { name: input.name, phone: input.phone, email: input.email, delivery, region, location: input.location };
+    typedDetails = { name: input.name, phone: input.phone, delivery, region, location: input.location };
     setFormError('');
     start(async () => {
       const r = await placeOrder(input);
@@ -194,7 +189,6 @@ function Checkout({ onDone }: { onDone: (r: Extract<CheckoutResult, { ok: true }
         return;
       }
       setErrors({});
-      if (r.paystackUrl) { window.location.href = r.paystackUrl; return; }
       onDone(r);
     });
   }
@@ -210,7 +204,7 @@ function Checkout({ onDone }: { onDone: (r: Extract<CheckoutResult, { ok: true }
           onChange={(e) => {
             // remember what's typed while the bag is open (cleared on reload)
             const fd = new FormData(e.currentTarget);
-            typedDetails = { ...typedDetails, name: String(fd.get('name') ?? ''), phone: String(fd.get('phone') ?? ''), email: String(fd.get('email') ?? typedDetails.email ?? ''), location: String(fd.get('location') ?? '') };
+            typedDetails = { ...typedDetails, name: String(fd.get('name') ?? ''), phone: String(fd.get('phone') ?? ''), location: String(fd.get('location') ?? '') };
           }}
         >
           {/* order summary */}
@@ -269,27 +263,13 @@ function Checkout({ onDone }: { onDone: (r: Extract<CheckoutResult, { ok: true }
           {/* Honeypot for bots */}
           <input type="text" name="website" tabIndex={-1} autoComplete="off" className="sr-only" aria-hidden="true" />
 
-          {paystackEnabled && (
-            <fieldset className="m-0 border-0 p-0">
-              <legend className="mb-2 text-[.68rem] uppercase tracking-[.2em] text-muted">Payment</legend>
-              <div className="delivery-options">
-                <OptionCard name="payment" checked={pay === 'whatsapp'} onSelect={() => setPayment('whatsapp')}
-                  title="Confirm on WhatsApp" note="We confirm availability, delivery and payment with you" />
-                <OptionCard name="payment" checked={pay === 'paystack'} disabled={!canPayOnline} onSelect={() => setPayment('paystack')}
-                  title="Pay now with Paystack" note={canPayOnline ? 'Mobile Money, card or bank transfer' : 'Available once the delivery fee for this area is set'} />
-              </div>
-            </fieldset>
-          )}
-          {pay === 'paystack' && <Field id="email" label="Email (for your Paystack receipt)" type="email" autoComplete="email" placeholder="e.g. ama@gmail.com" defaultValue={saved.email} error={errors.email} />}
           {formError && <p className="field-error" role="alert">{formError}</p>}
 
           <button className="btn btn-dark btn-wa mt-2 w-full rounded-md" type="submit" disabled={pending}>
-            {pending ? 'Placing order…' : pay === 'paystack' ? 'Continue to Payment' : <><WhatsAppIcon />Send Order on WhatsApp</>}
+            {pending ? 'Placing order…' : <><WhatsAppIcon />Send Order on WhatsApp</>}
           </button>
           <p className="-mt-1 text-center text-[.8rem] leading-relaxed text-muted">
-            {pay === 'paystack'
-              ? 'You will be taken to Paystack to pay securely. Your order is confirmed once payment is verified.'
-              : 'We save your order, then you send it to us on WhatsApp. It is confirmed once we reply.'}
+            We save your order, then you send it to us on WhatsApp. It is confirmed once we reply.
           </p>
         </form>
       </div>

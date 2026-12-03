@@ -185,7 +185,7 @@ export default async function Dashboard({ searchParams }: Props) {
                         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sand font-serif text-sm text-gold-deep">{initials}</span>
                         <span className="min-w-0">
                           <span className="block truncate text-sm text-ink">{o.customer_name}</span>
-                          <span className="block text-xs text-muted">{o.order_number} · {o.payment_method === 'paystack' ? 'Paystack' : 'WhatsApp'}</span>
+                          <span className="block text-xs text-muted">{o.order_number} · WhatsApp</span>
                         </span>
                       </span>
                       {/* items */}

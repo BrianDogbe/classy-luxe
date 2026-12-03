@@ -2,21 +2,18 @@
 
 import { checkoutSchema, type CheckoutInput } from '@/lib/validation';
 import { createServiceClient } from '@/lib/supabase/service';
-import { serverEnv, publicEnv } from '@/lib/env';
-import { initializeTransaction } from '@/lib/paystack';
 import { money } from '@/lib/money';
 import { waLink, COLLECTIONS, DEFAULT_SETTINGS } from '@/lib/site';
 import { log, maskPhone } from '@/lib/log';
 
 export type CheckoutResult =
-  | { ok: true; orderNumber: string; whatsappUrl: string; paystackUrl?: string; totalPesewas: number; feeKnown: boolean }
+  | { ok: true; orderNumber: string; whatsappUrl: string; totalPesewas: number; feeKnown: boolean }
   | { ok: false; error: string; fieldErrors?: Record<string, string> };
 
 const DB_ERRORS: Record<string, string> = {
   INVALID_ITEMS: 'Your bag is empty or too large.',
   INVALID_QUANTITY: 'One of the quantities is not valid.',
-  PRODUCT_UNAVAILABLE: 'A product in your bag is no longer available. Please refresh and try again.',
-  DELIVERY_FEE_UNKNOWN: 'Online payment is not available for this delivery area yet — please checkout via WhatsApp so we can confirm the delivery fee.'
+  PRODUCT_UNAVAILABLE: 'A product in your bag is no longer available. Please refresh and try again.'
 };
 
 export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> {
@@ -31,9 +28,6 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
   }
   const v = parsed.data;
   if (v.website) return { ok: false, error: 'Unable to place order.' }; // bot
-  if (v.payment === 'paystack' && !serverEnv.paystackEnabled()) {
-    return { ok: false, error: 'Online payment is not available yet. Please checkout via WhatsApp.' };
-  }
 
   const region = v.delivery === 'region' ? v.region : 'Greater Accra';
   const supabase = createServiceClient();
@@ -45,7 +39,7 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
     p_region: region,
     p_location: v.location,
     p_notes: v.notes,
-    p_payment: v.payment,
+    p_payment: 'whatsapp',
     p_items: v.items.map((i) => ({ variant_id: i.variantId, quantity: i.quantity }))
   });
 
@@ -58,7 +52,7 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
     return { ok: false, error: DB_ERRORS[code] || 'We could not place your order. Please try again or message us on WhatsApp.' };
   }
 
-  log.info('checkout.order_created', { order: (data[0] as { order_number: string }).order_number, payment: v.payment, delivery: v.delivery });
+  log.info('checkout.order_created', { order: (data[0] as { order_number: string }).order_number, delivery: v.delivery });
   const order = data[0] as { order_id: string; order_number: string; subtotal_pesewas: number; delivery_fee_pesewas: number | null; total_pesewas: number };
 
   // Items exactly as stored (DB prices), for the WhatsApp message.
@@ -85,36 +79,9 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
     `Region: ${region}`, `Location: ${v.location}`);
   if (v.notes) lines.push(`Notes: ${v.notes}`);
   if (v.delivery === 'gctu') lines.push('', 'GCTU');
-  lines.push('', v.payment === 'paystack' ? 'I am paying online with Paystack.' : 'Please confirm availability, delivery and payment details. Thank you!');
+  lines.push('', 'Please confirm availability, delivery and payment details. Thank you!');
   const { data: settingsRow } = await supabase.from('store_settings').select('whatsapp_number').maybeSingle();
   const whatsappUrl = waLink(settingsRow?.whatsapp_number || DEFAULT_SETTINGS.whatsappNumber, lines.join('\n'));
 
-  let paystackUrl: string | undefined;
-  if (v.payment === 'paystack') {
-    const reference = `${order.order_number}-${crypto.randomUUID().slice(0, 8)}`;
-    try {
-      const { error: refErr } = await supabase.rpc('set_paystack_reference', { p_order: order.order_id, p_reference: reference });
-      if (refErr) throw refErr;
-      const tx = await initializeTransaction({
-        email: v.email,
-        amountPesewas: order.total_pesewas,
-        reference,
-        callbackUrl: `${publicEnv.siteUrl}/api/paystack/callback`,
-        metadata: { order_number: order.order_number, customer_phone: v.phone }
-      });
-      paystackUrl = tx.authorization_url;
-    } catch (e) {
-      log.error('paystack.initialize_failed', e);
-      return {
-        ok: false,
-        error: `Order ${order.order_number} was saved, but online payment could not start. Please send it on WhatsApp instead and we'll arrange payment.`
-      };
-    }
-  }
-
-  return { ok: true, orderNumber: order.order_number, whatsappUrl, paystackUrl, totalPesewas: order.total_pesewas, feeKnown: order.delivery_fee_pesewas != null };
-}
-
-export async function paystackAvailable(): Promise<boolean> {
-  return serverEnv.paystackEnabled();
+  return { ok: true, orderNumber: order.order_number, whatsappUrl, totalPesewas: order.total_pesewas, feeKnown: order.delivery_fee_pesewas != null };
 }

@@ -55,7 +55,7 @@ export default async function OrderDetail({ params, searchParams }: Props) {
         <Link href="/admin/orders" className="text-sm text-muted hover:text-ink">← All orders</Link>
         <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-[.66rem] uppercase tracking-[.26em] text-gold-deep">{o.payment_method === 'paystack' ? 'Paystack checkout' : 'WhatsApp checkout'}</p>
+            <p className="text-[.66rem] uppercase tracking-[.26em] text-gold-deep">WhatsApp checkout</p>
             <h1 className="mt-1 font-serif text-[clamp(2rem,3.2vw,2.8rem)] font-light leading-none">Order {o.order_number}</h1>
             <p className="mt-2 text-sm text-muted">Placed {fmt(o.created_at)} · {units} item{units === 1 ? '' : 's'}</p>
           </div>
@@ -181,11 +181,10 @@ export default async function OrderDetail({ params, searchParams }: Props) {
                   <form action={markRefunded} className="flex flex-wrap items-end gap-3 border-t border-line p-4">
                     <input type="hidden" name="orderId" value={o.id} />
                     <label className="flex-1 text-xs text-muted">Refund note<input name="note" maxLength={300} className={`${input} mt-1`} /></label>
-                    <ConfirmButton className={btnDanger} message="Mark this order as refunded? Return the money through Paystack or MoMo yourself — this only updates the record.">Mark refunded</ConfirmButton>
+                    <ConfirmButton className={btnDanger} message="Mark this order as refunded? Return the money through MoMo yourself — this only updates the record.">Mark refunded</ConfirmButton>
                   </form>
                 </details>
               )}
-              {o.payment_method === 'paystack' && <p className="mt-3 text-xs text-muted">Paystack payments are verified with Paystack on the server and marked paid automatically.</p>}
             </Panel>
           </div>
 
