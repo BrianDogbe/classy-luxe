@@ -104,9 +104,9 @@ export default async function ProductsPage({ searchParams }: Props) {
       <nav className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" aria-label="Filter products">
         {(Object.keys(SHOWS) as Show[]).map((s) => (
           <Link key={s} href={showHref(s)} aria-current={show === s ? 'page' : undefined}
-            className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs transition-colors ${show === s ? 'border-ink bg-ink text-ivory' : 'border-line bg-white text-ink hover:border-ink'}`}>
+            className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs transition-colors ${show === s ? 'border-gold bg-gold/15 font-medium text-ink' : 'border-line bg-surface text-ink hover:border-ink'}`}>
             {SHOWS[s]}
-            <span className={`rounded-full px-1.5 text-[.65rem] ${show === s ? 'bg-ivory/20' : 'bg-ivory text-muted'}`}>{counts[s]}</span>
+            <span className={`rounded-full px-1.5 text-[.65rem] ${show === s ? 'bg-gold/30' : 'bg-ivory text-muted'}`}>{counts[s]}</span>
           </Link>
         ))}
       </nav>
@@ -123,7 +123,7 @@ export default async function ProductsPage({ searchParams }: Props) {
             const tracked = sizes.filter((v) => v.track_inventory);
             const stock = tracked.reduce((n, v) => n + v.stock, 0);
             return (
-              <article key={p.id} data-search={p.name.toLowerCase()} className="group flex flex-col overflow-hidden rounded-xl border border-line bg-white">
+              <article key={p.id} data-search={p.name.toLowerCase()} className="group flex flex-col overflow-hidden rounded-xl border border-line bg-surface">
                 <Link href={`/admin/products/${p.id}`} className="relative block aspect-[4/5] overflow-hidden bg-sand" aria-label={`Edit ${p.name}`}>
                   {img
                     ? <Image src={img.url} alt="" fill sizes="(min-width:1536px) 22vw, (min-width:1024px) 30vw, (min-width:640px) 45vw, 90vw" className={`object-cover transition-transform duration-700 group-hover:scale-[1.04] ${p.is_active ? '' : 'opacity-60 grayscale-[.4]'}`} />
@@ -132,8 +132,8 @@ export default async function ProductsPage({ searchParams }: Props) {
                     {p.is_featured && <Tag tone="gold">★ Featured</Tag>}
                     {p.badge && <Tag>{p.badge}</Tag>}
                   </div>
-                  <span className={`absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[.62rem] uppercase tracking-[.14em] backdrop-blur ${p.is_active ? 'bg-white/85 text-[#1F7A4D]' : 'bg-ink/75 text-ivory'}`}>
-                    <span className={`h-1.5 w-1.5 rounded-full ${p.is_active ? 'bg-[#1F7A4D]' : 'bg-ivory/60'}`} />{p.is_active ? 'Live' : 'Hidden'}
+                  <span className={`absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[.62rem] uppercase tracking-[.14em] ${p.is_active ? 'bg-white/95 text-[#1F7A4D]' : 'bg-black/70 text-white'}`}>
+                    <span className={`h-1.5 w-1.5 rounded-full ${p.is_active ? 'bg-[#1F7A4D]' : 'bg-white/60'}`} />{p.is_active ? 'Live' : 'Hidden'}
                   </span>
                 </Link>
 
@@ -168,10 +168,10 @@ export default async function ProductsPage({ searchParams }: Props) {
           })}
         </section>
       ) : (
-        <div className="rounded-xl border border-dashed border-line bg-white p-12 text-center">
+        <div className="rounded-xl border border-dashed border-line bg-surface p-12 text-center">
           <p className="font-serif text-2xl font-light">{term ? `No products match “${term}”` : 'No products here yet'}</p>
           <p className="mt-2 text-sm text-muted">{term ? 'Try another name, or clear the search.' : 'Add your first fragrance to start selling.'}</p>
-          <div className="mt-5">{addProduct('inline-flex h-10 items-center rounded-full bg-ink px-5 text-[.7rem] uppercase tracking-[.16em] text-ivory hover:bg-gold hover:text-ink', '+ Add product')}</div>
+          <div className="mt-5">{addProduct('inline-flex h-10 items-center rounded-full bg-gold px-5 text-[.7rem] uppercase tracking-[.16em] text-ink hover:bg-gold-light', '+ Add product')}</div>
         </div>
       )}
     </div>
@@ -180,14 +180,14 @@ export default async function ProductsPage({ searchParams }: Props) {
 
 function Stat({ label, value, hint, dark }: { label: string; value: string; hint: string; dark?: boolean }) {
   return (
-    <div className={`rounded-xl border p-5 ${dark ? 'border-ink bg-charcoal' : 'border-line bg-white'}`}>
-      <p className={`text-[.62rem] uppercase tracking-[.22em] ${dark ? 'text-gold' : 'text-muted'}`}>{label}</p>
-      <p className={`mt-2 font-serif text-[1.9rem] leading-none ${dark ? 'text-ivory' : 'text-ink'}`}>{value}</p>
-      <p className={`mt-2 truncate text-xs ${dark ? 'text-ivory/55' : 'text-muted'}`}>{hint}</p>
+    <div className={`rounded-xl border p-5 ${dark ? 'border-gold/40 bg-gold/5' : 'border-line bg-surface'}`}>
+      <p className={`text-[.62rem] uppercase tracking-[.22em] ${dark ? 'text-gold-deep' : 'text-muted'}`}>{label}</p>
+      <p className={`mt-2 font-serif text-[1.9rem] leading-none text-ink`}>{value}</p>
+      <p className={`mt-2 truncate text-xs text-muted`}>{hint}</p>
     </div>
   );
 }
 
 function Tag({ children, tone }: { children: React.ReactNode; tone?: 'gold' }) {
-  return <span className={`rounded-full px-2.5 py-1 text-[.62rem] uppercase tracking-[.14em] backdrop-blur ${tone === 'gold' ? 'bg-ink/80 text-gold-light' : 'bg-white/85 text-ink'}`}>{children}</span>;
+  return <span className={`rounded-full px-2.5 py-1 text-[.62rem] uppercase tracking-[.14em] ${tone === 'gold' ? 'bg-black/80 text-[#E2CB9C]' : 'bg-white/95 text-[#0F0D0B]'}`}>{children}</span>;
 }

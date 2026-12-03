@@ -21,7 +21,7 @@ with p as (
 ), v as (
   insert into public.product_variants (product_id, label, price_pesewas) select id, '30ml', 9000 from p
 )
-insert into public.product_images (product_id, url, alt) select id, 'https://i.pinimg.com/1200x/fe/34/23/fe3423dd1a0c3edb9e2efbb1407116db.jpg', 'Angham' from p;
+insert into public.product_images (product_id, url, alt) select id, '/seed-images/angham.jpg', 'Angham' from p;
 
 with p as (
   insert into public.products (slug, name, variant_label, collection, category_id, description, notes, badge, sort_order)
@@ -32,7 +32,7 @@ with p as (
 ), v as (
   insert into public.product_variants (product_id, label, price_pesewas) select id, '50ml', 9000 from p
 )
-insert into public.product_images (product_id, url, alt) select id, 'https://i.pinimg.com/1200x/4d/ff/a1/4dffa130dc03ee873897391f968b9498.jpg', 'Ophelia' from p;
+insert into public.product_images (product_id, url, alt) select id, '/seed-images/ophelia.jpg', 'Ophelia' from p;
 
 with p as (
   insert into public.products (slug, name, variant_label, collection, category_id, description, notes, badge, sort_order)
@@ -43,7 +43,7 @@ with p as (
 ), v as (
   insert into public.product_variants (product_id, label, price_pesewas) select id, '50ml', 11500 from p
 )
-insert into public.product_images (product_id, url, alt) select id, 'https://i.pinimg.com/1200x/71/3e/ff/713eff99177349a2ef1f1beaa94b0230.jpg', 'Suave' from p;
+insert into public.product_images (product_id, url, alt) select id, '/seed-images/suave.jpg', 'Suave' from p;
 
 with p as (
   insert into public.products (slug, name, variant_label, collection, category_id, description, notes, badge, sort_order)
@@ -54,7 +54,7 @@ with p as (
 ), v as (
   insert into public.product_variants (product_id, label, price_pesewas) select id, '50ml', 11000 from p
 )
-insert into public.product_images (product_id, url, alt) select id, 'https://i.pinimg.com/1200x/c6/73/4b/c6734b21d8dac355171f2d7481d4ddf8.jpg', 'Aventos' from p;
+insert into public.product_images (product_id, url, alt) select id, '/seed-images/aventos.jpg', 'Aventos' from p;
 
 with p as (
   insert into public.products (slug, name, variant_label, collection, category_id, description, notes, badge, sort_order)
@@ -65,7 +65,7 @@ with p as (
 ), v as (
   insert into public.product_variants (product_id, label, price_pesewas) select id, '50ml', 10500 from p
 )
-insert into public.product_images (product_id, url, alt) select id, 'https://i.pinimg.com/1200x/85/ed/68/85ed6843ff15dac3bec7839b41fe8394.jpg', 'Club de Nuit' from p;
+insert into public.product_images (product_id, url, alt) select id, '/seed-images/club-de-nuit-student.jpg', 'Club de Nuit' from p;
 
 with p as (
   insert into public.products (slug, name, variant_label, collection, category_id, description, notes, badge, sort_order)
@@ -76,7 +76,7 @@ with p as (
 ), v as (
   insert into public.product_variants (product_id, label, price_pesewas) select id, '50ml', 9500 from p
 )
-insert into public.product_images (product_id, url, alt) select id, 'https://i.pinimg.com/1200x/99/4b/5c/994b5c042a28b033c193070db4a60987.jpg', 'Barakkat' from p;
+insert into public.product_images (product_id, url, alt) select id, '/seed-images/barakkat.jpg', 'Barakkat' from p;
 
 with p as (
   insert into public.products (slug, name, variant_label, collection, category_id, description, notes, badge, sort_order)
@@ -87,7 +87,7 @@ with p as (
 ), v as (
   insert into public.product_variants (product_id, label, price_pesewas) select id, '50ml', 5000 from p
 )
-insert into public.product_images (product_id, url, alt) select id, 'https://perfumesandbeyondltd.com/wp-content/uploads/2025/02/5834908596163430599.jpg', 'Summer Pink' from p;
+insert into public.product_images (product_id, url, alt) select id, '/seed-images/summer-pink.jpg', 'Summer Pink' from p;
 
 with p as (
   insert into public.products (slug, name, variant_label, collection, category_id, description, notes, badge, sort_order)
@@ -98,7 +98,7 @@ with p as (
 ), v as (
   insert into public.product_variants (product_id, label, price_pesewas) select id, '50ml', 5000 from p
 )
-insert into public.product_images (product_id, url, alt) select id, 'https://i.pinimg.com/736x/84/b7/56/84b756fe7404c064e220096809091dc3.jpg', 'Intense Man' from p;
+insert into public.product_images (product_id, url, alt) select id, '/seed-images/intense-man.jpg', 'Intense Man' from p;
 
 with p as (
   insert into public.products (slug, name, variant_label, collection, category_id, description, notes, badge, sort_order)
@@ -109,7 +109,7 @@ with p as (
 ), v as (
   insert into public.product_variants (product_id, label, price_pesewas) select id, '50ml', 5000 from p
 )
-insert into public.product_images (product_id, url, alt) select id, 'https://i.pinimg.com/1200x/f3/25/6c/f3256c3e79b12d8df3d4fa39ede562b1.jpg', 'Yara' from p;
+insert into public.product_images (product_id, url, alt) select id, '/seed-images/yara.jpg', 'Yara' from p;
 
 with p as (
   insert into public.products (slug, name, variant_label, collection, category_id, description, notes, badge, sort_order)
@@ -120,7 +120,7 @@ with p as (
 ), v as (
   insert into public.product_variants (product_id, label, price_pesewas) select id, '100ml', 16000 from p
 )
-insert into public.product_images (product_id, url, alt) select id, 'https://i.pinimg.com/1200x/53/74/f1/5374f13ddb1c2222138b480ca5f0938f.jpg', 'Barakkat Rouge' from p;
+insert into public.product_images (product_id, url, alt) select id, '/seed-images/barakkat-rouge.jpg', 'Barakkat Rouge' from p;
 
 with p as (
   insert into public.products (slug, name, variant_label, collection, category_id, description, notes, badge, sort_order)
@@ -131,7 +131,7 @@ with p as (
 ), v as (
   insert into public.product_variants (product_id, label, price_pesewas) select id, '100ml', 22000 from p
 )
-insert into public.product_images (product_id, url, alt) select id, 'https://i.pinimg.com/1200x/2d/4c/aa/2d4caa2518efdd8616a01e7ba3116348.jpg', 'Shamoki' from p;
+insert into public.product_images (product_id, url, alt) select id, '/seed-images/shamoki.jpg', 'Shamoki' from p;
 
 with p as (
   insert into public.products (slug, name, variant_label, collection, category_id, description, notes, badge, sort_order)
@@ -142,7 +142,7 @@ with p as (
 ), v as (
   insert into public.product_variants (product_id, label, price_pesewas) select id, '100ml', 16000 from p
 )
-insert into public.product_images (product_id, url, alt) select id, 'https://i.pinimg.com/736x/d7/6e/3e/d76e3e15e4c438b6b02361a02fc847f0.jpg', 'Oud Arabia' from p;
+insert into public.product_images (product_id, url, alt) select id, '/seed-images/oud-arabia.jpg', 'Oud Arabia' from p;
 
 with p as (
   insert into public.products (slug, name, variant_label, collection, category_id, description, notes, badge, sort_order)
@@ -153,7 +153,7 @@ with p as (
 ), v as (
   insert into public.product_variants (product_id, label, price_pesewas) select id, '100ml', 15000 from p
 )
-insert into public.product_images (product_id, url, alt) select id, 'https://i.pinimg.com/736x/8f/82/90/8f8290162b2a794a6b1f7999b1dfb54b.jpg', 'Berrys Weekend' from p;
+insert into public.product_images (product_id, url, alt) select id, '/seed-images/berrys-weekend.jpg', 'Berrys Weekend' from p;
 
 with p as (
   insert into public.products (slug, name, variant_label, collection, category_id, description, notes, badge, sort_order)
@@ -164,7 +164,7 @@ with p as (
 ), v as (
   insert into public.product_variants (product_id, label, price_pesewas) select id, '100ml', 48000 from p
 )
-insert into public.product_images (product_id, url, alt) select id, 'https://i.pinimg.com/736x/44/ad/43/44ad43d5dadd934a0cef384c4ea9b480.jpg', 'Hawas Ice' from p;
+insert into public.product_images (product_id, url, alt) select id, '/seed-images/hawas-ice.jpg', 'Hawas Ice' from p;
 
 with p as (
   insert into public.products (slug, name, variant_label, collection, category_id, description, notes, badge, sort_order)
@@ -175,7 +175,7 @@ with p as (
 ), v as (
   insert into public.product_variants (product_id, label, price_pesewas) select id, '100ml', 53000 from p
 )
-insert into public.product_images (product_id, url, alt) select id, 'https://i.pinimg.com/1200x/ba/c4/8f/bac48fdbedae96d4efefd882b313079e.jpg', 'Club de Nuit' from p;
+insert into public.product_images (product_id, url, alt) select id, '/seed-images/club-de-nuit.jpg', 'Club de Nuit' from p;
 
 with p as (
   insert into public.products (slug, name, variant_label, collection, category_id, description, notes, badge, sort_order)
@@ -186,7 +186,7 @@ with p as (
 ), v as (
   insert into public.product_variants (product_id, label, price_pesewas) select id, '100ml', 47000 from p
 )
-insert into public.product_images (product_id, url, alt) select id, 'https://i.pinimg.com/1200x/22/24/53/222453b3d6d32cda19056b9f6c5e0b18.jpg', '9PM Rebel' from p;
+insert into public.product_images (product_id, url, alt) select id, '/seed-images/9pm-rebel.jpg', '9PM Rebel' from p;
 
 with p as (
   insert into public.products (slug, name, variant_label, collection, category_id, description, notes, badge, sort_order)
@@ -197,7 +197,7 @@ with p as (
 ), v as (
   insert into public.product_variants (product_id, label, price_pesewas) select id, '100ml', 18000 from p
 )
-insert into public.product_images (product_id, url, alt) select id, 'https://i.pinimg.com/736x/61/41/a5/6141a53330bb5c4e5e7ecf3170e60077.jpg', 'Mousuf' from p;
+insert into public.product_images (product_id, url, alt) select id, '/seed-images/mousuf.jpg', 'Mousuf' from p;
 
 with p as (
   insert into public.products (slug, name, variant_label, collection, category_id, description, notes, badge, sort_order)

@@ -77,7 +77,7 @@ export function Reviews({ productSlug, productName, reviews, enabled }: { produc
                 <li key={r.id} className="py-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <Stars value={r.rating} />
-                    <time className="text-xs text-muted" dateTime={r.createdAt}>{new Date(r.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time>
+                    <time className="text-xs text-muted" dateTime={r.createdAt}>{new Date(r.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Accra' })}</time>
                   </div>
                   <p className="mt-3 font-serif text-xl leading-snug text-ink">{r.body}</p>
                   <p className="mt-2 text-[.7rem] uppercase tracking-[.18em] text-muted">{r.customerName} · Verified purchase</p>

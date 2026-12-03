@@ -108,7 +108,7 @@ function PhotoTile({ slides, className = '' }: { slides: Slide[]; className?: st
             type="button"
             tabIndex={-1}
             onClick={() => setPlaying((p) => !p)}
-            className="grid h-7 w-7 place-items-center rounded-full bg-ink/70 text-ivory backdrop-blur transition hover:bg-gold hover:text-ink"
+            className="grid h-7 w-7 place-items-center rounded-full bg-ink/80 text-ivory transition hover:bg-gold hover:text-ink"
             aria-label={playing ? 'Pause slideshow' : 'Play slideshow'}
           >
             {running ? (

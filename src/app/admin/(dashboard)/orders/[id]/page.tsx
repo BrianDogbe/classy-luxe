@@ -79,11 +79,11 @@ export default async function OrderDetail({ params, searchParams }: Props) {
       {unpaid && (
         <a href="#payment" className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-gold/50 bg-gold/10 px-5 py-4 text-sm">
           <span><strong className="font-medium">Not paid yet</strong> · {money(balance)} outstanding. Once the money has arrived, record it below.</span>
-          <span className="rounded-full bg-ink px-4 py-1.5 text-xs text-ivory">Mark as paid ↓</span>
+          <span className="rounded-full bg-gold px-4 py-1.5 text-xs text-ink">Mark as paid ↓</span>
         </a>
       )}
 
-      <div className="grid items-stretch gap-6 xl:grid-cols-[1.75fr_1fr]">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-stretch gap-6 xl:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)]">
         {/* Row 1 — items | customer & delivery */}
           <Panel title="Items" aside={`${units} item${units === 1 ? '' : 's'}`}>
             <ul className="divide-y divide-line">
@@ -116,7 +116,7 @@ export default async function OrderDetail({ params, searchParams }: Props) {
           <div className="space-y-6">
             <Panel title="Customer">
               <div className="flex items-center gap-4">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink font-serif text-lg text-gold-light">{initials}</span>
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold/15 font-serif text-lg text-gold-deep">{initials}</span>
                 <div className="min-w-0">
                   <p className="truncate text-ink">{o.customer_name}</p>
                   <a className="text-sm text-muted hover:text-gold-deep" href={`tel:${o.customer_phone}`}>{o.customer_phone}</a>
@@ -193,7 +193,7 @@ export default async function OrderDetail({ params, searchParams }: Props) {
             <ol className="relative space-y-5 before:absolute before:bottom-2 before:left-[5px] before:top-2 before:w-px before:bg-line">
               {history.map((h, i) => (
                 <li key={i} className="relative pl-6 text-sm">
-                  <span className={`absolute left-0 top-1.5 h-[11px] w-[11px] rounded-full border-2 ${i === 0 ? 'border-gold bg-gold' : 'border-line bg-white'}`} />
+                  <span className={`absolute left-0 top-1.5 h-[11px] w-[11px] rounded-full border-2 ${i === 0 ? 'border-gold bg-gold' : 'border-line bg-surface'}`} />
                   <p className={i === 0 ? 'text-ink' : 'text-muted'}>{label(h.status)}</p>
                   {h.note && <p className="text-muted">{h.note}</p>}
                   <p className="text-xs text-muted">{fmt(h.created_at)}</p>
@@ -248,7 +248,7 @@ export default async function OrderDetail({ params, searchParams }: Props) {
 
 function Panel({ title, aside, children, className = '' }: { title: string; aside?: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
-    <section className={`rounded-xl border border-line bg-white p-6 ${className}`}>
+    <section className={`rounded-xl border border-line bg-surface p-6 ${className}`}>
       <div className="mb-5 flex items-center justify-between gap-3">
         <h2 className="font-serif text-2xl font-light">{title}</h2>
         {aside && <span className="text-xs text-muted">{aside}</span>}
@@ -260,9 +260,9 @@ function Panel({ title, aside, children, className = '' }: { title: string; asid
 
 function Figure({ label, value, hint, tone }: { label: string; value: string; hint: string; tone?: 'warn' | 'good' }) {
   return (
-    <div className={`rounded-xl border bg-white p-5 ${tone === 'warn' ? 'border-gold/60' : tone === 'good' ? 'border-[#1F7A4D]/30' : 'border-line'}`}>
+    <div className={`rounded-xl border bg-surface p-5 ${tone === 'warn' ? 'border-gold/60' : tone === 'good' ? 'border-whatsapp/30' : 'border-line'}`}>
       <p className="text-[.62rem] uppercase tracking-[.22em] text-muted">{label}</p>
-      <p className={`mt-2 font-serif text-[1.8rem] leading-none ${tone === 'warn' ? 'text-gold-deep' : tone === 'good' ? 'text-[#1F7A4D]' : 'text-ink'}`}>{value}</p>
+      <p className={`mt-2 font-serif text-[1.8rem] leading-none ${tone === 'warn' ? 'text-gold-deep' : tone === 'good' ? 'text-whatsapp' : 'text-ink'}`}>{value}</p>
       <p className="mt-2 truncate text-xs text-muted">{hint}</p>
     </div>
   );

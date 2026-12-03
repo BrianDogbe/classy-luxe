@@ -12,13 +12,15 @@ export default async function StoreLayout({ children }: { children: React.ReactN
   const { products, categories, deliveryRates, settings } = await getCatalog();
   return (
     <StoreProvider settings={settings} products={products} deliveryRates={deliveryRates} paystackEnabled={serverEnv.paystackEnabled()}>
-      <a className="skip-link" href="#main">Skip to content</a>
-      <Header />
-      <main id="main">{children}</main>
-      <Footer categories={categories} settings={settings} />
-      <CartDrawer />
-      <ToastHost />
-      <RevealObserver />
+      <div className="store-fonts">
+        <a className="skip-link" href="#main">Skip to content</a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer categories={categories} settings={settings} />
+        <CartDrawer />
+        <ToastHost />
+        <RevealObserver />
+      </div>
     </StoreProvider>
   );
 }

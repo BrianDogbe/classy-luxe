@@ -88,13 +88,13 @@ export function Modal({ trigger, triggerClassName = '', eyebrow, title, subtitle
         aria-labelledby="modal-title"
         onClose={close}
         onClick={(e) => { if (e.target === ref.current) close(); }}
-        className={`admin-modal m-auto w-[calc(100%-1.5rem)] ${size === 'lg' ? 'max-w-3xl' : 'max-w-lg'} max-h-[calc(100dvh-1.5rem)] overflow-hidden rounded-2xl bg-ivory p-0 text-ink shadow-[0_30px_80px_rgba(15,13,11,.18)] backdrop:bg-[rgba(245,240,232,.7)] backdrop:backdrop-blur-[4px]`}
+        className={`admin-modal m-auto w-[calc(100%-1.5rem)] ${size === 'lg' ? 'max-w-3xl' : 'max-w-lg'} max-h-[calc(100dvh-1.5rem)] overflow-hidden rounded-2xl bg-ivory p-0 text-ink shadow-[0_30px_80px_rgba(15,13,11,.18)] backdrop:bg-[rgba(15,13,11,.3)]`}
       >
         {open && (
           <ModalContext.Provider value={{ close }}>
             <div className="flex max-h-[calc(100dvh-1.5rem)] min-h-0 flex-col">
               {/* Header */}
-              <header className="relative shrink-0 overflow-hidden border-b border-line bg-white px-6 py-6 sm:px-8">
+              <header className="relative shrink-0 overflow-hidden border-b border-line bg-surface px-6 py-6 sm:px-8">
                 <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-linear-to-r from-gold-light via-gold to-gold-light" />
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_120%_at_100%_0%,rgba(201,169,110,.12),transparent_60%)]" />
                 <div className="relative flex items-start justify-between gap-4">

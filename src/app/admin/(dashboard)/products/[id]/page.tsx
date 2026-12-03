@@ -36,12 +36,12 @@ export default async function EditProduct({ params, searchParams }: Props) {
           <ul className="flex flex-wrap gap-4">
             {images.map((img, i) => (
               <li key={img.id} className="w-32">
-                <div className="relative aspect-[4/5] overflow-hidden bg-beige"><Image src={img.url} alt="" fill sizes="128px" className="object-cover" /></div>
+                <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-beige"><Image src={img.url} alt="" fill sizes="128px" className="object-cover" /></div>
                 <div className="mt-2 flex justify-between text-xs">
                   {i === 0 ? <span className="text-gold-deep">Main image</span> : (
                     <form action={makeImagePrimary}><input type="hidden" name="imageId" value={img.id} /><input type="hidden" name="productId" value={p.id} /><button className="hover:text-gold-deep">Make main</button></form>
                   )}
-                  <form action={deleteImage}><input type="hidden" name="imageId" value={img.id} /><input type="hidden" name="productId" value={p.id} /><ConfirmButton className="text-danger hover:underline" message="Remove this image?">Remove</ConfirmButton></form>
+                  <form action={deleteImage}><input type="hidden" name="imageId" value={img.id} /><input type="hidden" name="productId" value={p.id} /><ConfirmButton className="inline-flex h-8 items-center rounded-full px-3 text-xs font-medium bg-danger text-white transition-colors hover:bg-danger/85" message="Remove this image?">Remove</ConfirmButton></form>
                 </div>
               </li>
             ))}

@@ -67,7 +67,7 @@ export function Finder() {
             ))}
           </div>
         </fieldset>
-        <button type="submit" className="btn btn-dark">Reveal My Matches</button>
+        <button type="submit" className="btn btn-gold">Reveal My Matches</button>
       </form>
       <div className="finder-results col-span-full" ref={out} aria-live="polite">
         {results && (results.length ? (

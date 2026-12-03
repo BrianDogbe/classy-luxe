@@ -15,7 +15,7 @@ const ROLES: Record<Role, { label: string; can: string[] }> = {
 };
 const ORDER: Role[] = ['owner', 'manager', 'staff'];
 
-const fieldCls = 'mt-2 h-11 w-full rounded-lg border border-line bg-white px-3.5 text-sm text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-gold-deep';
+const fieldCls = 'mt-2 h-11 w-full rounded-lg border border-line bg-surface px-3.5 text-sm text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-gold-deep';
 const labelCls = 'block text-[.64rem] uppercase tracking-[.18em] text-muted';
 
 export default async function TeamPage({ searchParams }: Props) {
@@ -52,7 +52,7 @@ export default async function TeamPage({ searchParams }: Props) {
               <legend className={labelCls}>Role</legend>
               <div className="mt-2 grid gap-2">
                 {(['staff', 'manager', 'owner'] as Role[]).map((r) => (
-                  <label key={r} className="flex cursor-pointer items-start gap-3 rounded-lg border border-line bg-white p-3.5 transition-colors has-[:checked]:border-gold has-[:checked]:bg-gold/5">
+                  <label key={r} className="flex cursor-pointer items-start gap-3 rounded-lg border border-line bg-surface p-3.5 transition-colors has-[:checked]:border-gold has-[:checked]:bg-gold/5">
                     <input type="radio" name="role" value={r} defaultChecked={r === 'staff'} className="mt-0.5 accent-[#9C7C40]" />
                     <span><span className="block text-sm text-ink">{ROLES[r].label}</span><span className="block text-xs text-muted">{ROLES[r].can.join(' · ')}</span></span>
                   </label>
@@ -84,13 +84,13 @@ export default async function TeamPage({ searchParams }: Props) {
           const name = a.display_name || info?.email || 'Admin';
           const me = a.user_id === user.id;
           return (
-            <article key={a.user_id} className={`flex flex-col rounded-xl border bg-white p-5 ${a.is_active ? 'border-line' : 'border-dashed border-line opacity-70'}`}>
+            <article key={a.user_id} className={`flex flex-col rounded-xl border bg-surface p-5 ${a.is_active ? 'border-line' : 'border-dashed border-line opacity-70'}`}>
               <div className="flex items-start gap-4">
                 <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full font-serif text-lg ${a.role === 'owner' ? 'bg-gold/20 text-gold-deep ring-1 ring-gold/50' : 'bg-sand text-gold-deep'}`}>{initials(name)}</span>
                 <div className="min-w-0 flex-1">
                   <p className="flex flex-wrap items-center gap-2">
                     <span className="truncate text-ink">{name}</span>
-                    {me && <span className="rounded-full bg-ink px-2 py-0.5 text-[.58rem] uppercase tracking-[.14em] text-ivory">You</span>}
+                    {me && <span className="rounded-full bg-gold/20 px-2 py-0.5 text-[.58rem] uppercase tracking-[.14em] text-gold-deep">You</span>}
                   </p>
                   {info?.email && a.display_name && <p className="truncate text-xs text-muted">{info.email}</p>}
                   <div className="mt-2 flex flex-wrap gap-1.5">
@@ -132,7 +132,7 @@ export default async function TeamPage({ searchParams }: Props) {
                     </form>
                     <form action={removeAdmin}>
                       <input type="hidden" name="userId" value={a.user_id} />
-                      <ConfirmButton className="h-10 w-full rounded-full text-xs text-danger transition-colors hover:bg-danger/5" message={`Remove ${name}'s admin access?`}>Remove from team</ConfirmButton>
+                      <ConfirmButton className="h-10 w-full rounded-full text-xs font-medium bg-danger text-white transition-colors hover:bg-danger/85" message={`Remove ${name}'s admin access?`}>Remove from team</ConfirmButton>
                     </form>
                   </div>
                 </details>
@@ -143,7 +143,7 @@ export default async function TeamPage({ searchParams }: Props) {
       </section>
 
       {/* ── Roles explained ──────────────────────────── */}
-      <section className="rounded-xl border border-line bg-white p-5 sm:p-6">
+      <section className="rounded-xl border border-line bg-surface p-5 sm:p-6">
         <h2 className="font-serif text-2xl font-light text-ink">What each role can do</h2>
         <div className="mt-5 grid gap-4 md:grid-cols-3">
           {ORDER.map((r) => (
@@ -162,10 +162,10 @@ export default async function TeamPage({ searchParams }: Props) {
 
 function Stat({ label, value, hint, dark }: { label: string; value: string; hint: string; dark?: boolean }) {
   return (
-    <div className={`rounded-xl border p-5 ${dark ? 'border-ink bg-charcoal' : 'border-line bg-white'}`}>
-      <p className={`text-[.62rem] uppercase tracking-[.22em] ${dark ? 'text-gold' : 'text-muted'}`}>{label}</p>
-      <p className={`mt-2 font-serif text-[1.9rem] leading-none ${dark ? 'text-ivory' : 'text-ink'}`}>{value}</p>
-      <p className={`mt-2 truncate text-xs ${dark ? 'text-ivory/55' : 'text-muted'}`}>{hint}</p>
+    <div className={`rounded-xl border p-5 ${dark ? 'border-gold/40 bg-gold/5' : 'border-line bg-surface'}`}>
+      <p className={`text-[.62rem] uppercase tracking-[.22em] ${dark ? 'text-gold-deep' : 'text-muted'}`}>{label}</p>
+      <p className={`mt-2 font-serif text-[1.9rem] leading-none text-ink`}>{value}</p>
+      <p className={`mt-2 truncate text-xs text-muted`}>{hint}</p>
     </div>
   );
 }

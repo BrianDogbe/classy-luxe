@@ -30,13 +30,13 @@ export function AccountMenu({ name, role }: { name: string; role: AdminRole }) {
           <span className="block text-[.68rem] text-muted">{ROLE_LABEL[role]}</span>
         </span>
         <button type="button" onClick={() => setOpen((o) => !o)} aria-haspopup="menu" aria-expanded={open} aria-label="Account menu"
-          className={`flex h-8 w-8 items-center justify-center rounded-full text-muted transition-colors hover:bg-white hover:text-gold-deep ${open ? 'bg-white text-gold-deep' : ''}`}>
+          className={`flex h-8 w-8 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface hover:text-gold-deep ${open ? 'bg-surface text-gold-deep' : ''}`}>
           <svg aria-hidden="true" viewBox="0 0 24 24" className={`h-3.5 w-3.5 transition-transform ${open ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
         </button>
       </div>
 
       {open && (
-        <div role="menu" className="absolute right-0 top-[calc(100%+10px)] z-50 w-64 overflow-hidden rounded-2xl border border-line bg-white p-1.5 shadow-[0_24px_50px_rgba(15,13,11,.14)]">
+        <div role="menu" className="absolute right-0 top-[calc(100%+10px)] z-50 w-64 overflow-hidden rounded-2xl border border-line bg-surface p-1.5 shadow-[0_24px_50px_rgba(15,13,11,.14)]">
           {/* Who's signed in */}
           <div className="flex items-center gap-3 rounded-xl bg-ivory/80 p-3">
             <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold font-serif text-base text-ink">{initials}</span>

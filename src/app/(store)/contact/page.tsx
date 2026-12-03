@@ -14,7 +14,6 @@ export const metadata: Metadata = {
 
 export default async function ContactPage() {
   const { settings: S } = await getCatalog();
-  const instagram = S.instagramUrl || '';
 
   return (
     <>
@@ -31,7 +30,8 @@ export default async function ContactPage() {
               <div><dt>WhatsApp</dt><dd><WaLink>{S.whatsappDisplay}</WaLink></dd></div>
               {S.phoneNumber && <div><dt>Phone</dt><dd><a href={`tel:${S.phoneNumber}`}>{S.phoneDisplay || S.phoneNumber}</a></dd></div>}
               {S.email && <div><dt>Email</dt><dd><a href={`mailto:${S.email}`}>{S.email}</a></dd></div>}
-              {instagram && <div><dt>Instagram{S.snapchatHandle ? ' / Snapchat' : ''}</dt><dd><a href={instagram} target="_blank" rel="noopener noreferrer">{S.instagramHandle}</a></dd></div>}
+              {S.instagramUrl && <div><dt>Instagram</dt><dd><a href={S.instagramUrl} target="_blank" rel="noopener noreferrer">{S.instagramHandle || 'Follow us'}</a></dd></div>}
+              {S.snapchatHandle && <div><dt>Snapchat</dt><dd><a href={`https://www.snapchat.com/add/${String(S.snapchatHandle).replace(/^@/, '')}`} target="_blank" rel="noopener noreferrer">{S.snapchatHandle}</a></dd></div>}
               {S.tiktokUrl && <div><dt>TikTok</dt><dd><a href={S.tiktokUrl} target="_blank" rel="noopener noreferrer">Follow us</a></dd></div>}
               {S.facebookUrl && <div><dt>Facebook</dt><dd><a href={S.facebookUrl} target="_blank" rel="noopener noreferrer">Follow us</a></dd></div>}
               {S.businessHours && <div><dt>Business Hours</dt><dd>{S.businessHours}</dd></div>}

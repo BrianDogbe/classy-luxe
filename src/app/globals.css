@@ -18,6 +18,7 @@
   --color-line: rgba(15, 13, 11, .12);
   --color-danger: #A2493B;
   --color-whatsapp: #1F7A4D;
+  --color-surface: #FFFFFF; /* cards & panels (admin) */
   --font-serif: var(--font-cormorant), 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-sans: var(--font-jost), 'Jost', 'Helvetica Neue', Arial, system-ui, sans-serif;
   --ease-luxe: cubic-bezier(.22, .61, .36, 1);
@@ -64,6 +65,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  overflow-x: clip; /* stops sideways scroll without breaking sticky elements */
 }
 body.locked { overflow: hidden; }
 img { display: block; max-width: 100%; }
@@ -195,7 +197,7 @@ a:hover .text-link i, .text-link:hover i { transform: translateX(6px); }
 .cart-count.bump { animation: bump .5s var(--ease-out); }
 @keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.45); } 100% { transform: scale(1); } }
 
-.menu-btn { display: none; grid-column: 1; grid-row: 1; justify-self: start; flex-direction: column; gap: 6px; }
+.menu-btn { display: none; grid-column: 1; grid-row: 1; justify-self: start; flex-direction: column; justify-content: center; align-items: flex-start; gap: 6px; }
 .menu-btn span { display: block; width: 24px; height: 1px; background: currentColor; transition: transform .4s var(--ease), width .4s var(--ease); }
 .menu-btn span:last-child { width: 16px; }
 .menu-btn[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
@@ -328,8 +330,7 @@ body.nav-open .site-header { background: transparent; color: var(--ivory); box-s
   position: absolute; top: 14px; left: 14px; z-index: 2;
   display: inline-flex; align-items: center; gap: 7px;
   padding: 6px 11px 6px 9px; border-radius: 999px;
-  background: rgba(250, 247, 242, .9); color: var(--ink);
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  background: rgba(250, 247, 242, .96); color: var(--ink);
   box-shadow: 0 6px 18px rgba(15, 13, 11, .12);
   font-size: .56rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; line-height: 1;
 }
@@ -413,13 +414,14 @@ body.nav-open .site-header { background: transparent; color: var(--ivory); box-s
 .mood strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.35rem; color: var(--ink); }
 .mood small { font-size: .78rem; color: var(--muted); }
 .mood:hover span { border-color: var(--gold); }
-.mood input:checked + span { background: var(--ink); border-color: var(--ink); }
-.mood input:checked + span strong { color: var(--gold-light); }
-.mood input:checked + span small { color: rgba(247,242,234,.65); }
+.mood input:checked + span { background: rgba(201,169,110,.14); border-color: var(--gold-deep); }
+.mood input:checked + span strong { color: var(--ink); }
+.mood input:checked + span small { color: var(--text); }
 .mood input:focus-visible + span, .finder-budget input:focus-visible + span { outline: 1.5px solid var(--gold); outline-offset: 3px; }
 .finder-budget { display: flex; flex-wrap: wrap; gap: 10px; }
 .finder-budget span { display: inline-flex; align-items: center; min-height: 42px; padding: 0 18px; border: 1px solid var(--line); font-size: .82rem; cursor: pointer; transition: all .3s; }
-.finder-budget input:checked + span { border-color: var(--ink); background: var(--ink); color: var(--ivory); }
+.finder-budget span:hover { border-color: var(--gold); }
+.finder-budget input:checked + span { border-color: var(--gold-deep); background: rgba(201,169,110,.14); color: var(--ink); font-weight: 500; }
 .finder-form .btn { justify-self: start; }
 .finder-results:not(:empty) { margin-top: clamp(48px, 6vw, 80px); padding-top: 40px; border-top: 1px solid var(--line); }
 .finder-results-head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap; margin-bottom: 30px; }
@@ -889,7 +891,7 @@ body.drawer-open .float-wa, body.pdp-open .float-wa { opacity: 0; pointer-events
 
 /* Admin welcome — slow gold shimmer across the name */
 .welcome-name {
-  background: linear-gradient(100deg, var(--color-gold-light) 0%, var(--color-gold-light) 40%, #fff6e2 50%, var(--color-gold-light) 60%, var(--color-gold-light) 100%);
+  background: linear-gradient(100deg, var(--color-gold-deep) 0%, var(--color-gold-deep) 40%, var(--color-gold-light) 50%, var(--color-gold-deep) 60%, var(--color-gold-deep) 100%);
   background-size: 250% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent;
   padding-right: .08em;
@@ -908,3 +910,72 @@ body.drawer-open .float-wa, body.pdp-open .float-wa { opacity: 0; pointer-events
 /* Scroll without a visible scrollbar (admin sidebar) */
 .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+
+/* ── Admin light / dark themes ──────────────────────────────────────────
+   Everything inside <div class="admin-theme"> draws from these colour tokens,
+   so switching data-theme flips the whole admin (and its pop-ups) at once.
+   Photo overlays use fixed black/white so they read on images in both. */
+.admin-theme { color-scheme: light; }
+.admin-theme[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ivory-2: #0E0C0A;      /* page background */
+  --color-surface: #18150F;      /* cards, panels, sidebar */
+  --color-ivory: #221E18;        /* subtle fills, hovers */
+  --color-beige: #2B2620;
+  --color-sand: #342D25;
+  --color-ink: #F3EDE4;          /* strongest text (and inverted buttons) */
+  --color-charcoal: #E8E1D6;
+  --color-charcoal-2: #D9D1C4;
+  --color-text: #D8D0C4;
+  --color-muted: #A0968A;
+  --color-muted-light: #7C7368;
+  --color-line: rgba(243, 237, 228, .11);
+  --color-gold-deep: #D8BB83;    /* gold text stays readable on dark */
+  --color-danger: #E28C7B;
+  --color-whatsapp: #4CC38A;
+  background: var(--color-ivory-2);
+  color: var(--color-text);
+}
+.admin-theme[data-theme="dark"] ::selection { background: rgba(201, 169, 110, .35); }
+/* Solid gold buttons keep dark text in both themes */
+.admin-theme[data-theme="dark"] :is(.bg-gold, [class~="hover:bg-gold"]:hover) { color: #0F0D0B; }
+
+/* ── Shop typography ─────────────────────────────────────────────────────
+   Headings, product names and prices keep the original Cormorant (serif) look.
+   Everyday text (paragraphs, labels, buttons, forms) uses plain DM Sans.
+   The CLASSY Luxe logo is unchanged. */
+.store-fonts {
+  --font-sans: var(--font-dm), system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --sans: var(--font-sans);
+  font-family: var(--sans);
+}
+.store-fonts .wordmark-sub { font-family: var(--font-jost), 'Jost', Arial, sans-serif; }
+/* Numbers: straight, even-height digits (500+, 16, GH₵ 110) instead of the old-style wavy ones */
+.store-fonts { font-variant-numeric: lining-nums; }
+/* No italics anywhere in the shop — gold phrases stay in the elegant serif, just upright.
+   The CLASSY Luxe logo keeps its italic "Luxe". */
+.store-fonts :not(.wordmark-main em) { font-style: normal !important; }
+.store-fonts :is(h1, h2, h3, .h1, .h2) em { font-weight: 500; }
+
+/* ── Admin typography: same as the shop ─────────────────────────────────
+   Plain DM Sans for everyday text, the serif for headings and figures,
+   straight numbers, and no italics (except "Luxe" in the logo). */
+.admin-theme {
+  --font-sans: var(--font-dm), system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --sans: var(--font-sans);
+  font-family: var(--sans);
+  font-variant-numeric: lining-nums;
+}
+.admin-theme :not(.logo-luxe) { font-style: normal !important; }
+.admin-theme :is(h1, h2, h3) em { font-weight: 500; }
+
+/* Lighter on phones and tablets: skip see-through blur, film grain and the
+   endless hero zoom, which make scrolling stutter on less powerful devices. */
+@media (max-width: 900px) {
+  .site-header.solid { background: rgba(251, 248, 243, .98); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  body.nav-open .site-header.solid { background: transparent; }
+  .hero-bg::after { display: none; }
+  .hero-arch img { animation: none; }
+  .shop-toolbar { background: rgba(251,248,243,.98); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

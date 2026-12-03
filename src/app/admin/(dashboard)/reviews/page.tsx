@@ -24,14 +24,14 @@ export default async function ReviewsPage({ searchParams }: Props) {
       <PageHead title="Reviews" sub="Only customers with a delivered order can submit a review. Nothing appears on the site until you approve it." />
       <Flash ok={sp.ok} error={sp.error} />
       <div className="mb-6 flex flex-wrap gap-2 text-sm">
-        {TABS.map(([v, l]) => <Link key={v} href={`/admin/reviews?status=${v}`} className={`border px-3 py-1.5 ${status === v ? 'border-ink bg-ink text-ivory' : 'border-line'}`}>{l}</Link>)}
+        {TABS.map(([v, l]) => <Link key={v} href={`/admin/reviews?status=${v}`} className={`rounded-full border px-3 py-1.5 ${status === v ? 'border-gold bg-gold/15 font-medium text-ink' : 'border-line'}`}>{l}</Link>)}
       </div>
       <ul className="space-y-4">
         {(reviews || []).map((r) => {
           const product = r.product as unknown as { name: string; slug: string } | null;
           const order = r.order as unknown as { id: string; order_number: string } | null;
           return (
-            <li key={r.id} className="border border-line bg-white p-5">
+            <li key={r.id} className="rounded-2xl border border-line bg-surface p-5">
               <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
                 <span><strong className="font-medium">{product?.name}</strong> · <span className="text-gold-deep">{'★'.repeat(r.rating)}{'☆'.repeat(5 - r.rating)}</span></span>
                 <span className="text-xs text-muted">{r.customer_name} · {order && <Link className="hover:text-ink" href={`/admin/orders/${order.id}`}>{order.order_number}</Link>} · {new Date(r.created_at).toLocaleDateString('en-GB')}</span>

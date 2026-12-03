@@ -8,11 +8,8 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
-      { protocol: 'https', hostname: supabaseHost, pathname: '/storage/v1/object/public/**' },
-      // Legacy product photos carried over from the previous website.
-      // Re-upload them through the admin dashboard, then these can be removed.
-      { protocol: 'https', hostname: 'i.pinimg.com' },
-      { protocol: 'https', hostname: 'perfumesandbeyondltd.com' }
+      // Product and category photos live in the shop's own Supabase Storage only.
+      { protocol: 'https', hostname: supabaseHost, pathname: '/storage/v1/object/public/**' }
     ]
   },
   experimental: {

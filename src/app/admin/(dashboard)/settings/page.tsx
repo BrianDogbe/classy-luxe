@@ -14,7 +14,7 @@ const SECTIONS = [
   { id: 'policies', label: 'Policies' }
 ] as const;
 
-const fieldCls = 'mt-2 h-11 w-full rounded-lg border border-line bg-white px-3.5 text-sm text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-gold-deep';
+const fieldCls = 'mt-2 h-11 w-full rounded-lg border border-line bg-surface px-3.5 text-sm text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-gold-deep';
 const labelCls = 'block text-[.64rem] uppercase tracking-[.18em] text-muted';
 
 export default async function SettingsPage({ searchParams }: Props) {
@@ -36,12 +36,12 @@ export default async function SettingsPage({ searchParams }: Props) {
 
       <Flash ok={ok} error={error} />
 
-      <div className="grid gap-6 xl:grid-cols-[200px_1fr]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-[200px_minmax(0,1fr)]">
         {/* ── Section jump links ─────────────────────── */}
-        <nav aria-label="Settings sections" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 xl:sticky xl:top-6 xl:mx-0 xl:block xl:h-fit xl:space-y-1 xl:overflow-visible xl:px-0">
+        <nav aria-label="Settings sections" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 xl:sticky xl:top-24 xl:mx-0 xl:block xl:h-fit xl:space-y-1 xl:overflow-visible xl:px-0">
           {SECTIONS.map((sec, i) => (
             <a key={sec.id} href={`#${sec.id}`}
-              className="flex shrink-0 items-center gap-3 rounded-full border border-line bg-white px-4 py-2 text-xs text-ink transition-colors hover:border-gold hover:text-gold-deep xl:rounded-lg xl:border-transparent xl:bg-transparent xl:px-3 xl:text-sm xl:hover:bg-white">
+              className="flex shrink-0 items-center gap-3 rounded-full border border-line bg-surface px-4 py-2 text-xs text-ink transition-colors hover:border-gold hover:text-gold-deep xl:rounded-lg xl:border-transparent xl:bg-transparent xl:px-3 xl:text-sm xl:hover:bg-surface">
               <span className="hidden font-serif text-sm italic text-gold-deep xl:inline">{String(i + 1).padStart(2, '0')}</span>{sec.label}
             </a>
           ))}
@@ -66,10 +66,10 @@ export default async function SettingsPage({ searchParams }: Props) {
             <Field name="email" label="Email" optional type="email" value={s.email} />
           </Section>
 
-          <Section id="social" n={3} title="Social media" hint="Links shown in the footer and contact page">
-            <Field name="instagramUrl" label="Instagram link" value={s.instagram_url} hint="https://instagram.com/…" />
-            <Field name="instagramHandle" label="Instagram handle" value={s.instagram_handle} />
-            <Field name="snapchatHandle" label="Snapchat username" value={s.snapchat_handle} />
+          <Section id="social" n={3} title="Social media" hint="Each one shows in the footer and on the Contact page once filled in">
+            <Field name="instagramUrl" label="Instagram link" optional value={s.instagram_url} hint="https://instagram.com/…" />
+            <Field name="instagramHandle" label="Instagram handle" optional value={s.instagram_handle} hint="Shown as the link text, e.g. @classyluxe" />
+            <Field name="snapchatHandle" label="Snapchat username" optional value={s.snapchat_handle} />
             <Field name="tiktokUrl" label="TikTok link" optional value={s.tiktok_url} />
             <Field name="facebookUrl" label="Facebook link" optional value={s.facebook_url} />
           </Section>
@@ -97,7 +97,7 @@ export default async function SettingsPage({ searchParams }: Props) {
           </Section>
 
           {/* Save bar */}
-          <div className="sticky bottom-4 z-10 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-white/95 px-5 py-3 shadow-[0_12px_30px_rgba(15,13,11,.08)] backdrop-blur">
+          <div className="sticky bottom-4 z-10 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface px-5 py-3 shadow-[0_12px_30px_rgba(15,13,11,.08)]">
             <p className="text-xs text-muted">Last updated {updated}</p>
             <SubmitButton className="inline-flex h-11 items-center rounded-full bg-gold px-7 text-[.7rem] uppercase tracking-[.16em] text-ink transition-colors hover:bg-gold-light disabled:opacity-50">Save settings</SubmitButton>
           </div>
@@ -109,7 +109,7 @@ export default async function SettingsPage({ searchParams }: Props) {
 
 function Section({ id, n, title, hint, children }: { id: string; n: number; title: string; hint?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-6 rounded-xl border border-line bg-white p-5 sm:p-6">
+    <section id={id} className="scroll-mt-6 rounded-xl border border-line bg-surface p-5 sm:p-6">
       <div className="mb-5 flex items-start gap-3">
         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-gold/50 bg-gold/10 font-serif text-sm text-gold-deep">{n}</span>
         <div>

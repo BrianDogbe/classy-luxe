@@ -72,18 +72,18 @@ export default async function OrdersPage({ searchParams }: Props) {
       {unpaid ? (
         <>
         <div className="flex justify-end">{search}</div>
-        <section className="relative overflow-hidden rounded-xl bg-ink p-6 text-ivory sm:p-8">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_90%_at_90%_10%,rgba(201,169,110,.25),transparent_60%)]" />
+        <section className="relative overflow-hidden rounded-xl border border-gold/40 bg-surface p-6 text-ink sm:p-8">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_90%_at_90%_10%,rgba(201,169,110,.18),transparent_60%)]" />
           <div className="relative flex flex-wrap items-end justify-between gap-6">
             <div>
-              <Link href="/admin/orders" className="text-xs text-ivory/50 hover:text-gold">← All orders</Link>
-              <p className="mt-3 text-[.66rem] uppercase tracking-[.26em] text-gold">Awaiting payment</p>
+              <Link href="/admin/orders" className="text-xs text-muted hover:text-gold-deep">← All orders</Link>
+              <p className="mt-3 text-[.66rem] uppercase tracking-[.26em] text-gold-deep">Awaiting payment</p>
               <p className="mt-1 font-serif text-[clamp(2.2rem,4vw,3.2rem)] font-light leading-none">{money(owingTotal)}</p>
-              <p className="mt-2 text-sm text-ivory/55">{owing.length} order{owing.length === 1 ? '' : 's'} not paid yet</p>
+              <p className="mt-2 text-sm text-muted">{owing.length} order{owing.length === 1 ? '' : 's'} not paid yet</p>
             </div>
-            <ol className="max-w-sm space-y-2 text-sm text-ivory/70">
+            <ol className="max-w-sm space-y-2 text-sm text-text">
               <li className="flex gap-3"><Step n={1} />Check the money has arrived (MoMo, cash or bank).</li>
-              <li className="flex gap-3"><Step n={2} />Open the order and click <span className="text-gold-light">Mark as paid</span>.</li>
+              <li className="flex gap-3"><Step n={2} />Open the order and click <span className="text-gold-deep">Mark as paid</span>.</li>
               <li className="flex gap-3"><Step n={3} />It moves into Total sales on the dashboard.</li>
             </ol>
           </div>
@@ -116,17 +116,17 @@ export default async function OrdersPage({ searchParams }: Props) {
           {pills.map((p) => (
             <Link key={p.href} href={p.href} aria-current={p.active ? 'page' : undefined}
               className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs transition-colors ${
-                p.active ? (p.gold ? 'border-gold bg-gold text-ink' : 'border-ink bg-ink text-ivory')
-                  : p.gold ? 'border-gold/50 bg-white text-gold-deep hover:border-gold' : 'border-line bg-white text-ink hover:border-ink'}`}>
+                p.active ? (p.gold ? 'border-gold bg-gold text-ink' : 'border-gold bg-gold/15 font-medium text-ink')
+                  : p.gold ? 'border-gold/50 bg-surface text-gold-deep hover:border-gold' : 'border-line bg-surface text-ink hover:border-ink'}`}>
               {p.text}
-              <span className={`rounded-full px-1.5 text-[.65rem] ${p.active ? 'bg-ivory/20' : 'bg-ivory text-muted'}`}>{p.n}</span>
+              <span className={`rounded-full px-1.5 text-[.65rem] ${p.active ? 'bg-gold/30' : 'bg-ivory text-muted'}`}>{p.n}</span>
             </Link>
           ))}
         </nav>
       </div>
 
       {/* ── List ─────────────────────────────────────── */}
-      <section className="overflow-hidden rounded-xl border border-line bg-white">
+      <section className="overflow-hidden rounded-xl border border-line bg-surface">
         <div className="hidden grid-cols-[1.1fr_1.5fr_1fr_1fr_1.2fr_auto] gap-4 border-b border-line bg-ivory px-5 py-3 text-[.64rem] uppercase tracking-[.18em] text-muted lg:grid">
           <span>Order</span><span>Customer</span><span>Delivery</span><span>Total</span><span>Status</span><span className="w-28" />
         </div>
@@ -175,9 +175,9 @@ export default async function OrdersPage({ searchParams }: Props) {
 
       {pages > 1 && (
         <nav className="flex items-center justify-between text-sm" aria-label="Pagination">
-          {page > 1 ? <Link href={`/admin/orders?${qs({ page: page - 1 })}`} className="rounded-full border border-line bg-white px-4 py-2 hover:border-ink">← Newer</Link> : <span />}
+          {page > 1 ? <Link href={`/admin/orders?${qs({ page: page - 1 })}`} className="rounded-full border border-line bg-surface px-4 py-2 hover:border-ink">← Newer</Link> : <span />}
           <span className="text-muted">Page {page} of {pages}</span>
-          {page < pages ? <Link href={`/admin/orders?${qs({ page: page + 1 })}`} className="rounded-full border border-line bg-white px-4 py-2 hover:border-ink">Older →</Link> : <span />}
+          {page < pages ? <Link href={`/admin/orders?${qs({ page: page + 1 })}`} className="rounded-full border border-line bg-surface px-4 py-2 hover:border-ink">Older →</Link> : <span />}
         </nav>
       )}
     </div>
@@ -186,14 +186,14 @@ export default async function OrdersPage({ searchParams }: Props) {
 
 function Stat({ label, value, hint, dark, warn }: { label: string; value: string; hint: string; dark?: boolean; warn?: boolean }) {
   return (
-    <div className={`rounded-xl border p-5 ${dark ? 'border-ink bg-charcoal' : 'border-line bg-white'}`}>
-      <p className={`text-[.62rem] uppercase tracking-[.22em] ${dark ? 'text-gold' : 'text-muted'}`}>{label}</p>
-      <p className={`mt-2 font-serif text-[1.9rem] leading-none ${dark ? 'text-ivory' : warn ? 'text-gold-deep' : 'text-ink'}`}>{value}</p>
-      <p className={`mt-2 truncate text-xs ${dark ? 'text-ivory/55' : 'text-muted'}`}>{hint}</p>
+    <div className={`rounded-xl border p-5 ${dark ? 'border-gold/40 bg-gold/5' : 'border-line bg-surface'}`}>
+      <p className={`text-[.62rem] uppercase tracking-[.22em] ${dark ? 'text-gold-deep' : 'text-muted'}`}>{label}</p>
+      <p className={`mt-2 font-serif text-[1.9rem] leading-none ${warn ? 'text-gold-deep' : 'text-ink'}`}>{value}</p>
+      <p className={`mt-2 truncate text-xs text-muted`}>{hint}</p>
     </div>
   );
 }
 
 function Step({ n }: { n: number }) {
-  return <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-gold/50 text-[.62rem] text-gold">{n}</span>;
+  return <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-gold/50 text-[.62rem] text-gold-deep">{n}</span>;
 }

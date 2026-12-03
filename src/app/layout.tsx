@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, Jost } from 'next/font/google';
+import { Cormorant_Garamond, DM_Sans, Jost } from 'next/font/google';
 import { SITE_DESCRIPTION } from '@/lib/site';
 import { publicEnv } from '@/lib/env';
 import './globals.css';
@@ -12,6 +12,8 @@ const cormorant = Cormorant_Garamond({
   display: 'swap'
 });
 const jost = Jost({ subsets: ['latin'], weight: ['300', '400', '500'], variable: '--font-jost', display: 'swap' });
+// Plain, easy-to-read font for the shop's text and headings (the logo keeps Cormorant)
+const dmSans = DM_Sans({ subsets: ['latin'], weight: ['300', '400', '500', '600'], variable: '--font-dm', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicEnv.siteUrl),
@@ -26,7 +28,7 @@ export const viewport: Viewport = { themeColor: '#0F0D0B', width: 'device-width'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GH" className={`${cormorant.variable} ${jost.variable}`} suppressHydrationWarning>
+    <html lang="en-GH" className={`${cormorant.variable} ${jost.variable} ${dmSans.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>

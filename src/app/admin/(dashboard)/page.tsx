@@ -49,18 +49,18 @@ export default async function Dashboard({ searchParams }: Props) {
       <Flash error={flash} />
 
       {/* ── Welcome band ───────────────────────────── */}
-      <section className="relative overflow-hidden rounded-xl bg-ink px-6 py-8 text-ivory sm:px-10 sm:py-10">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_90%_at_85%_20%,rgba(201,169,110,.25),transparent_60%)]" />
-        <span aria-hidden="true" className="pointer-events-none absolute -right-6 -top-10 font-serif text-[11rem] italic leading-none text-ivory/[.04]">CL</span>
+      <section className="relative overflow-hidden rounded-xl border border-line bg-surface px-6 py-8 text-ink sm:px-10 sm:py-10">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_90%_at_85%_20%,rgba(201,169,110,.2),transparent_60%)]" />
+        <span aria-hidden="true" className="pointer-events-none absolute -right-6 -top-10 font-serif text-[11rem] italic leading-none text-gold/[.08]">CL</span>
         <div className="relative flex flex-wrap items-end justify-between gap-6">
           <WelcomeIntro today={today} greeting={greeting()} name={firstName} days={days} />
           <div className="flex flex-wrap items-center gap-3">
-            <div className="inline-flex rounded-full border border-ivory/15 p-0.5">
+            <div className="inline-flex rounded-full border border-line bg-ivory-2/60 p-0.5">
               {PERIODS.map((p) => (
-                <Link key={p} href={`/admin?days=${p}`} className={`rounded-full px-4 py-1.5 text-xs transition-colors ${p === days ? 'bg-gold text-ink' : 'text-ivory/70 hover:text-ivory'}`}>{p} days</Link>
+                <Link key={p} href={`/admin?days=${p}`} className={`rounded-full px-4 py-1.5 text-xs transition-colors ${p === days ? 'bg-gold text-ink' : 'text-muted hover:text-ink'}`}>{p} days</Link>
               ))}
             </div>
-            <Link href="/" target="_blank" className="rounded-full border border-ivory/15 px-4 py-1.5 text-xs text-ivory/70 hover:border-gold hover:text-gold">View store ↗</Link>
+            <Link href="/" target="_blank" className="rounded-full border border-line px-4 py-1.5 text-xs text-muted hover:border-gold hover:text-gold-deep">View store ↗</Link>
           </div>
         </div>
       </section>
@@ -83,7 +83,7 @@ export default async function Dashboard({ searchParams }: Props) {
         <Kpi label="Customers" value={String(s.customers_total)} hint="Everyone who has ordered" href="/admin/customers" />
       </section>
 
-      <div className="grid gap-6 xl:grid-cols-[1.7fr_1fr]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
         {/* ── Chart ── */}
         <Panel>
           <SalesChart daily={s.daily} />
@@ -232,7 +232,7 @@ function ago(iso: string) {
 
 function Panel({ title, action, children }: { title?: string; action?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <section className="rounded-xl border border-line bg-white p-6 shadow-[0_1px_0_rgba(15,13,11,.03)]">
+    <section className="rounded-xl border border-line bg-surface p-6 shadow-[0_1px_0_rgba(15,13,11,.03)]">
       {title && (
         <div className="mb-5 flex items-center justify-between gap-3">
           <h2 className="font-serif text-2xl text-ink">{title}</h2>
@@ -247,12 +247,12 @@ function Panel({ title, action, children }: { title?: string; action?: React.Rea
 function Kpi({ label, value, hint, href, accent }: { label: string; value: string; hint: string; href?: string; accent?: boolean }) {
   const body = (
     <>
-      <p className={`text-[.64rem] uppercase tracking-[.22em] ${accent ? 'text-gold' : 'text-muted'}`}>{label}</p>
-      <p className={`mt-3 font-serif text-[2.1rem] leading-none ${accent ? 'text-ivory' : 'text-ink'}`}>{value}</p>
-      <p className={`mt-3 text-xs ${accent ? 'text-ivory/55' : 'text-muted'}`}>{hint}</p>
+      <p className={`text-[.64rem] uppercase tracking-[.22em] ${accent ? 'text-gold-deep' : 'text-muted'}`}>{label}</p>
+      <p className={`mt-3 font-serif text-[2.1rem] leading-none text-ink`}>{value}</p>
+      <p className={`mt-3 text-xs text-muted`}>{hint}</p>
     </>
   );
-  const cls = `block rounded-xl border p-6 ${accent ? 'border-ink bg-charcoal' : 'border-line bg-white'}`;
+  const cls = `block rounded-xl border p-6 ${accent ? 'border-gold/40 bg-gold/5' : 'border-line bg-surface'}`;
   return href ? <Link href={href} className={cls}>{body}</Link> : <div className={cls}>{body}</div>;
 }
 
@@ -267,7 +267,7 @@ function Mini({ label, value }: { label: string; value: string }) {
 
 function Quick({ href, label }: { href: string; label: string }) {
   return (
-    <Link href={href} className="group flex items-center justify-between rounded-lg border border-line px-4 py-2.5 text-sm transition-colors hover:border-ink hover:bg-ink hover:text-ivory">
+    <Link href={href} className="group flex items-center justify-between rounded-lg border border-line px-4 py-2.5 text-sm transition-colors hover:border-gold hover:bg-gold/10 hover:text-ink">
       {label}<span className="text-gold-deep transition-transform group-hover:translate-x-1 group-hover:text-gold">→</span>
     </Link>
   );

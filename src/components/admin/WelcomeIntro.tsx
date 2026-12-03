@@ -22,7 +22,7 @@ export function WelcomeIntro({ today, greeting, name, days }: { today: string; g
   const words = `${greeting},`.split(' ');
   return (
     <motion.div variants={container} initial="hidden" animate="show">
-      <motion.p variants={fade} className="text-[.66rem] uppercase tracking-[.3em] text-gold">
+      <motion.p variants={fade} className="text-[.66rem] uppercase tracking-[.3em] text-gold-deep">
         <motion.span
           className="inline-block"
           initial={{ letterSpacing: '0.12em' }}
@@ -33,7 +33,7 @@ export function WelcomeIntro({ today, greeting, name, days }: { today: string; g
         </motion.span>
       </motion.p>
 
-      <h1 className="mt-2 font-serif text-[clamp(2rem,3.4vw,2.9rem)] font-light leading-tight" aria-label={`${greeting}, ${name}`}>
+      <h1 className="mt-2 font-serif text-[clamp(2rem,3.4vw,2.9rem)] font-light leading-tight text-ink" aria-label={`${greeting}, ${name}`}>
         {words.map((w, i) => (
           <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom" aria-hidden="true">
             <motion.span variants={rise} className="inline-block">{w}</motion.span>
@@ -45,7 +45,7 @@ export function WelcomeIntro({ today, greeting, name, days }: { today: string; g
         </span>
       </h1>
 
-      <motion.p variants={fade} className="mt-1 text-sm text-ivory/60">
+      <motion.p variants={fade} className="mt-1 text-sm text-muted">
         Here&apos;s how Classy Luxe is doing over the last {days} days.
       </motion.p>
 

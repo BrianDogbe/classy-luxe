@@ -40,8 +40,8 @@ export default async function CategoriesPage({ searchParams }: Props) {
         {cats.map((c) => {
           const count = c.products?.[0]?.count ?? 0;
           return (
-            <article key={c.id} className={`group overflow-hidden rounded-xl border bg-white transition-shadow hover:shadow-[0_16px_40px_rgba(15,13,11,.07)] ${c.is_active ? 'border-line' : 'border-dashed border-line'}`}>
-              <div className="relative aspect-[16/9] overflow-hidden bg-ink">
+            <article key={c.id} className={`group overflow-hidden rounded-xl border bg-surface transition-shadow hover:shadow-[0_16px_40px_rgba(15,13,11,.07)] ${c.is_active ? 'border-line' : 'border-dashed border-line'}`}>
+              <div className="relative aspect-[16/9] overflow-hidden bg-[#0F0D0B]">
                 {c.image_url ? (
                   <Image src={c.image_url} alt="" fill sizes="(max-width: 1280px) 50vw, 33vw" className={`object-cover transition-transform duration-700 group-hover:scale-105 ${c.is_active ? '' : 'grayscale'}`} />
                 ) : (
@@ -49,14 +49,14 @@ export default async function CategoriesPage({ searchParams }: Props) {
                     <span className="font-serif text-5xl italic text-gold/80">{c.name.split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>
                   </div>
                 )}
-                <span className="absolute inset-0 bg-linear-to-t from-ink/70 via-transparent to-transparent" />
+                <span className="absolute inset-0 bg-linear-to-t from-black/70 via-transparent to-transparent" />
                 <div className="absolute left-3 top-3 flex gap-1.5">
-                  <span className="rounded-full bg-ivory/90 px-2.5 py-0.5 text-[.66rem] tabular-nums text-ink">#{c.sort_order}</span>
-                  {!c.is_active && <span className="rounded-full bg-ink/80 px-2.5 py-0.5 text-[.66rem] uppercase tracking-[.12em] text-ivory">Hidden</span>}
+                  <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-[.66rem] tabular-nums text-[#0F0D0B]">#{c.sort_order}</span>
+                  {!c.is_active && <span className="rounded-full bg-black/70 px-2.5 py-0.5 text-[.66rem] uppercase tracking-[.12em] text-white">Hidden</span>}
                 </div>
-                <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-3 text-ivory">
+                <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-3 text-white">
                   <h2 className="font-serif text-2xl leading-tight">{c.name}</h2>
-                  <span className="whitespace-nowrap text-xs text-ivory/80">{count} product{count === 1 ? '' : 's'}</span>
+                  <span className="whitespace-nowrap text-xs text-white/80">{count} product{count === 1 ? '' : 's'}</span>
                 </div>
               </div>
 
@@ -77,7 +77,7 @@ export default async function CategoriesPage({ searchParams }: Props) {
                       {count > 0 ? (
                         <p className="text-xs text-muted">To delete this category, first move or delete its {count} product{count === 1 ? '' : 's'}.</p>
                       ) : (
-                        <ConfirmButton className="text-xs text-danger hover:underline" message={`Delete the ${c.name} category?`}>Delete category</ConfirmButton>
+                        <ConfirmButton className="inline-flex h-9 items-center rounded-full px-4 text-xs font-medium bg-danger text-white transition-colors hover:bg-danger/85" message={`Delete the ${c.name} category?`}>Delete category</ConfirmButton>
                       )}
                     </form>
                   </div>
@@ -102,11 +102,11 @@ function CategoryForm({ cat, submitLabel, nextOrder }: { cat?: Cat; submitLabel:
       <label className={label}>Display order<input name="sortOrder" type="number" min={0} defaultValue={cat?.sort_order ?? nextOrder ?? 0} className={`${input} mt-2 h-11 rounded-lg normal-case tracking-normal`} /></label>
       <label className={label}>
         Image <span className="normal-case tracking-normal">(JPG, PNG, WebP · max 5 MB)</span>
-        <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/avif" className="mt-2 block w-full text-xs normal-case tracking-normal text-text file:mr-3 file:rounded-full file:border-0 file:bg-ink file:px-3 file:py-1.5 file:text-xs file:text-ivory" />
+        <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/avif" className="mt-2 block w-full text-xs normal-case tracking-normal text-text file:mr-3 file:rounded-full file:border-0 file:bg-gold/15 file:px-3 file:py-1.5 file:text-xs file:text-ink" />
       </label>
       <div className="flex flex-wrap items-center gap-4 text-sm sm:col-span-2">
-        <label className="flex items-center gap-2"><input type="checkbox" name="isActive" defaultChecked={cat ? cat.is_active : true} className="accent-[#0F0D0B]" />Show in the shop</label>
-        {cat?.image_url && <label className="flex items-center gap-2 text-muted"><input type="checkbox" name="removeImage" className="accent-[#0F0D0B]" />Remove image</label>}
+        <label className="flex items-center gap-2"><input type="checkbox" name="isActive" defaultChecked={cat ? cat.is_active : true} className="accent-[#9C7C40]" />Show in the shop</label>
+        {cat?.image_url && <label className="flex items-center gap-2 text-muted"><input type="checkbox" name="removeImage" className="accent-[#9C7C40]" />Remove image</label>}
       </div>
       <div className="sm:col-span-2">
         <FormFooter hint={cat ? undefined : 'You can add products to it afterwards.'}>

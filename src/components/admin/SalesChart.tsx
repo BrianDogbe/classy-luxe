@@ -32,7 +32,7 @@ export function SalesChart({ daily }: { daily: Day[] }) {
   const line = values.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
   const area = `${line} L${x(values.length - 1).toFixed(1)},${PAD.top + innerH} L${x(0).toFixed(1)},${PAD.top + innerH} Z`;
   const fmt = (v: number) => (metric === 'sales' ? money(v) : `${v} order${v === 1 ? '' : 's'}`);
-  const dayLabel = (s: string) => new Date(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  const dayLabel = (s: string) => new Date(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Africa/Accra' });
 
   return (
     <div>
@@ -58,39 +58,39 @@ export function SalesChart({ daily }: { daily: Day[] }) {
         <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full overflow-visible" role="img" aria-label={`${metric === 'sales' ? 'Order value' : 'Orders'} per day for the last ${range} days`} onMouseLeave={() => setHover(null)}>
           <defs>
             <linearGradient id="salesFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#C9A96E" stopOpacity=".35" />
-              <stop offset="100%" stopColor="#C9A96E" stopOpacity="0" />
+              <stop offset="0%" style={{ stopColor: 'var(--color-gold)' }} stopOpacity=".35" />
+              <stop offset="100%" style={{ stopColor: 'var(--color-gold)' }} stopOpacity="0" />
             </linearGradient>
           </defs>
           {[0.25, 0.5, 0.75, 1].map((t) => (
-            <line key={t} x1={PAD.left} x2={W - PAD.right} y1={PAD.top + innerH * (1 - t)} y2={PAD.top + innerH * (1 - t)} stroke="rgba(15,13,11,.06)" />
+            <line key={t} x1={PAD.left} x2={W - PAD.right} y1={PAD.top + innerH * (1 - t)} y2={PAD.top + innerH * (1 - t)} style={{ stroke: 'var(--color-line)' }} />
           ))}
-          <line x1={PAD.left} x2={W - PAD.right} y1={PAD.top + innerH} y2={PAD.top + innerH} stroke="rgba(15,13,11,.15)" />
+          <line x1={PAD.left} x2={W - PAD.right} y1={PAD.top + innerH} y2={PAD.top + innerH} style={{ stroke: 'var(--color-line)' }} />
           <path d={area} fill="url(#salesFill)" />
-          <path d={line} fill="none" stroke="#9C7C40" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+          <path d={line} fill="none" style={{ stroke: 'var(--color-gold-deep)' }} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
           {data.map((d, i) => (
             <g key={d.day}>
               {/* invisible hover column */}
               <rect x={x(i) - innerW / data.length / 2} y={PAD.top} width={innerW / data.length} height={innerH} fill="transparent" onMouseEnter={() => setHover(i)} />
               {(i === 0 || i === data.length - 1 || (range <= 14 ? i % 2 === 0 : i % 5 === 0)) && (
-                <text x={x(i)} y={H - 8} textAnchor="middle" fontSize="10" fill="#A99F92">{dayLabel(d.day)}</text>
+                <text x={x(i)} y={H - 8} textAnchor="middle" fontSize="10" style={{ fill: 'var(--color-muted)' }}>{dayLabel(d.day)}</text>
               )}
             </g>
           ))}
           {hover !== null && (
             <g pointerEvents="none">
-              <line x1={x(hover)} x2={x(hover)} y1={PAD.top} y2={PAD.top + innerH} stroke="#0F0D0B" strokeDasharray="3 3" strokeOpacity=".3" />
-              <circle cx={x(hover)} cy={y(values[hover])} r="5" fill="#0F0D0B" stroke="#E2CB9C" strokeWidth="2" />
+              <line x1={x(hover)} x2={x(hover)} y1={PAD.top} y2={PAD.top + innerH} style={{ stroke: 'var(--color-ink)' }} strokeDasharray="3 3" strokeOpacity=".3" />
+              <circle cx={x(hover)} cy={y(values[hover])} r="5" style={{ fill: 'var(--color-ink)', stroke: 'var(--color-gold-light)' }} strokeWidth="2" />
             </g>
           )}
         </svg>
         {hover !== null && (
           <div
-            className="pointer-events-none absolute top-0 -translate-x-1/2 whitespace-nowrap rounded-md bg-ink px-3 py-2 text-xs text-ivory shadow-lg"
+            className="pointer-events-none absolute top-0 -translate-x-1/2 whitespace-nowrap rounded-md border border-line bg-surface px-3 py-2 text-xs text-text shadow-[0_12px_30px_rgba(15,13,11,.14)]"
             style={{ left: `${(x(hover) / W) * 100}%` }}
           >
-            <span className="block text-ivory/60">{dayLabel(data[hover].day)}</span>
-            <span className="font-medium text-gold-light">{money(data[hover].sales_pesewas)}</span> · {data[hover].orders} order{data[hover].orders === 1 ? '' : 's'}
+            <span className="block text-muted">{dayLabel(data[hover].day)}</span>
+            <span className="font-medium text-gold-deep">{money(data[hover].sales_pesewas)}</span> · {data[hover].orders} order{data[hover].orders === 1 ? '' : 's'}
           </div>
         )}
       </div>
@@ -108,7 +108,7 @@ function Seg({ options, value, onChange }: { options: [string, string][]; value:
           type="button"
           aria-pressed={value === v}
           onClick={() => onChange(v)}
-          className={`rounded-full px-3.5 py-1.5 text-xs transition-colors ${value === v ? 'bg-ink text-ivory' : 'text-muted hover:text-ink'}`}
+          className={`rounded-full px-3.5 py-1.5 text-xs transition-colors ${value === v ? 'bg-gold/20 font-medium text-ink' : 'text-muted hover:text-ink'}`}
         >
           {l}
         </button>

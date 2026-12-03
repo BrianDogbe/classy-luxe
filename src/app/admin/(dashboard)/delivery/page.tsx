@@ -46,7 +46,7 @@ export default async function DeliveryPage({ searchParams }: Props) {
       </section>
 
       {/* ── Regions ──────────────────────────────────── */}
-      <section className="overflow-hidden rounded-xl border border-line bg-white">
+      <section className="overflow-hidden rounded-xl border border-line bg-surface">
         <div className="flex flex-wrap items-end justify-between gap-5 border-b border-line p-5 sm:p-6">
           <div>
             <h2 className="font-serif text-2xl font-light text-ink">Regions</h2>
@@ -59,13 +59,13 @@ export default async function DeliveryPage({ searchParams }: Props) {
           {/* Set many at once */}
           <form action={setRegionFees} className="flex w-full flex-wrap items-end gap-2 sm:w-auto">
             <label className="text-[.62rem] uppercase tracking-[.18em] text-muted">Set a fee of
-              <span className="mt-1.5 flex h-10 w-32 items-center gap-1 rounded-full border border-line bg-white px-3 focus-within:border-gold-deep">
+              <span className="mt-1.5 flex h-10 w-32 items-center gap-1 rounded-full border border-line bg-surface px-3 focus-within:border-gold-deep">
                 <span className="text-xs normal-case tracking-normal text-muted">GH₵</span>
                 <input name="fee" type="number" min={0} step="0.01" placeholder="50" aria-label="Fee in cedis" className="h-full w-full min-w-0 bg-transparent text-sm normal-case tracking-normal text-ink outline-none" />
               </span>
             </label>
             <label className="text-[.62rem] uppercase tracking-[.18em] text-muted">For
-              <select name="scope" defaultValue="empty" aria-label="Which regions" className="mt-1.5 block h-10 rounded-full border border-line bg-white px-3 text-sm normal-case tracking-normal text-ink outline-none focus:border-gold-deep">
+              <select name="scope" defaultValue="empty" aria-label="Which regions" className="mt-1.5 block h-10 rounded-full border border-line bg-surface px-3 text-sm normal-case tracking-normal text-ink outline-none focus:border-gold-deep">
                 <option value="empty">Regions without a fee</option>
                 <option value="all">All regions</option>
               </select>
@@ -109,10 +109,10 @@ export default async function DeliveryPage({ searchParams }: Props) {
 
 function Stat({ label, value, hint, dark }: { label: string; value: string; hint: string; dark?: boolean }) {
   return (
-    <div className={`rounded-xl border p-5 ${dark ? 'border-ink bg-charcoal' : 'border-line bg-white'}`}>
-      <p className={`text-[.62rem] uppercase tracking-[.22em] ${dark ? 'text-gold' : 'text-muted'}`}>{label}</p>
-      <p className={`mt-2 font-serif text-[1.9rem] leading-none ${dark ? 'text-ivory' : 'text-ink'}`}>{value}</p>
-      <p className={`mt-2 truncate text-xs ${dark ? 'text-ivory/55' : 'text-muted'}`}>{hint}</p>
+    <div className={`rounded-xl border p-5 ${dark ? 'border-gold/40 bg-gold/5' : 'border-line bg-surface'}`}>
+      <p className={`text-[.62rem] uppercase tracking-[.22em] ${dark ? 'text-gold-deep' : 'text-muted'}`}>{label}</p>
+      <p className={`mt-2 font-serif text-[1.9rem] leading-none text-ink`}>{value}</p>
+      <p className={`mt-2 truncate text-xs text-muted`}>{hint}</p>
     </div>
   );
 }
@@ -125,7 +125,7 @@ function Status({ fee }: { fee: number | null }) {
 
 function AreaCard({ rate, title, note }: { rate: Rate; title: string; note: string }) {
   return (
-    <form action={updateDeliveryRate} className="flex flex-col gap-5 rounded-xl border border-line bg-white p-6">
+    <form action={updateDeliveryRate} className="flex flex-col gap-5 rounded-xl border border-line bg-surface p-6">
       <input type="hidden" name="id" value={rate.id} />
       <div className="flex items-start justify-between gap-3">
         <div>

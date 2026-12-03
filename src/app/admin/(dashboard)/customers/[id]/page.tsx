@@ -57,22 +57,22 @@ export default async function CustomerDetail({ params, searchParams }: Props) {
         : <Link href="/admin/customers" className="text-sm text-muted hover:text-ink">← All customers</Link>}
 
       {/* ── Profile band ─────────────────────────────── */}
-      <section className="relative overflow-hidden rounded-xl bg-ink p-6 text-ivory sm:p-8">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_90%_at_90%_10%,rgba(201,169,110,.22),transparent_60%)]" />
+      <section className="relative overflow-hidden rounded-xl border border-line bg-surface p-6 text-ink sm:p-8">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_90%_at_90%_10%,rgba(201,169,110,.16),transparent_60%)]" />
         <div className="relative flex flex-wrap items-center justify-between gap-6">
           <div className="flex items-center gap-5">
-            <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-gold/50 bg-charcoal font-serif text-2xl text-gold-light">{initials}</span>
+            <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-gold/50 bg-gold/15 font-serif text-2xl text-gold-deep">{initials}</span>
             <div className="min-w-0">
-              <p className="text-[.66rem] uppercase tracking-[.26em] text-gold">Customer</p>
+              <p className="text-[.66rem] uppercase tracking-[.26em] text-gold-deep">Customer</p>
               <h1 className="mt-1 font-serif text-[clamp(1.9rem,3vw,2.6rem)] font-light leading-none">{c.full_name}</h1>
-              <p className="mt-2 text-sm text-ivory/55">
+              <p className="mt-2 text-sm text-muted">
                 Since {day(c.created_at, 'long')}{c.last_order_at && <> · Last order {day(c.last_order_at)}</>}
               </p>
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
             <a href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center rounded-full bg-gold px-5 text-[.7rem] uppercase tracking-[.16em] text-ink hover:bg-gold-light">WhatsApp ↗</a>
-            <a href={`tel:${c.phone}`} className="inline-flex h-10 items-center rounded-full border border-ivory/20 px-5 text-[.7rem] uppercase tracking-[.16em] text-ivory/80 hover:border-gold hover:text-gold">Call</a>
+            <a href={`tel:${c.phone}`} className="inline-flex h-10 items-center rounded-full border border-line px-5 text-[.7rem] uppercase tracking-[.16em] text-text hover:border-gold hover:text-gold-deep">Call</a>
           </div>
         </div>
       </section>
@@ -85,7 +85,7 @@ export default async function CustomerDetail({ params, searchParams }: Props) {
         <Figure label="Average order" value={average ? money(average) : '—'} hint="Paid orders only" />
       </section>
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_1.9fr]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)]">
         {/* ── Side ── */}
         <div className="space-y-6">
           <Panel title="Contact">
@@ -138,7 +138,7 @@ export default async function CustomerDetail({ params, searchParams }: Props) {
                       </div>
                     </div>
                     <div className="mt-3 flex flex-wrap items-center justify-end gap-3 border-t border-line pt-3 text-xs">
-                      {unpaid && <Link href={`/admin/orders/${o.id}#payment`} className="rounded-full bg-ink px-3.5 py-1.5 text-ivory hover:bg-gold hover:text-ink">Mark as paid</Link>}
+                      {unpaid && <Link href={`/admin/orders/${o.id}#payment`} className="rounded-full bg-gold px-3.5 py-1.5 text-ink hover:bg-gold-light">Mark as paid</Link>}
                       <Link href={`/admin/orders/${o.id}`} className="text-gold-deep hover:underline">Open order →</Link>
                     </div>
                   </li>
@@ -154,7 +154,7 @@ export default async function CustomerDetail({ params, searchParams }: Props) {
 
 function Panel({ title, aside, children }: { title: string; aside?: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-xl border border-line bg-white p-6">
+    <section className="rounded-xl border border-line bg-surface p-6">
       <div className="mb-5 flex items-center justify-between gap-3">
         <h2 className="font-serif text-2xl font-light">{title}</h2>
         {aside && <span className="text-xs text-muted">{aside}</span>}
@@ -166,7 +166,7 @@ function Panel({ title, aside, children }: { title: string; aside?: string; chil
 
 function Figure({ label, value, hint, warn }: { label: string; value: string; hint: string; warn?: boolean }) {
   return (
-    <div className={`rounded-xl border bg-white p-5 ${warn ? 'border-gold/60' : 'border-line'}`}>
+    <div className={`rounded-xl border bg-surface p-5 ${warn ? 'border-gold/60' : 'border-line'}`}>
       <p className="text-[.62rem] uppercase tracking-[.22em] text-muted">{label}</p>
       <p className={`mt-2 font-serif text-[1.8rem] leading-none ${warn ? 'text-gold-deep' : 'text-ink'}`}>{value}</p>
       <p className="mt-2 truncate text-xs text-muted">{hint}</p>

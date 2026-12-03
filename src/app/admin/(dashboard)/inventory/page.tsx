@@ -100,19 +100,19 @@ export default async function InventoryPage({ searchParams }: Props) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <nav className="flex flex-wrap gap-1.5" aria-label="Filter">
           {([['all', 'All'], ['tracked', 'Tracked'], ['low', 'Low'], ['out', 'Out of stock'], ['untracked', 'Not tracked'], ['hidden', 'Unavailable']] as const).map(([f, l]) => (
-            <Link key={f} href={tabHref(f)} className={`rounded-full border px-3.5 py-1.5 text-xs transition-colors ${filter === f ? 'border-ink bg-ink text-ivory' : 'border-line bg-white text-text hover:border-ink'}`}>
-              {l} <span className={filter === f ? 'text-gold-light' : 'text-muted'}>{counts[f]}</span>
+            <Link key={f} href={tabHref(f)} className={`rounded-full border px-3.5 py-1.5 text-xs transition-colors ${filter === f ? 'border-gold bg-gold/15 font-medium text-ink' : 'border-line bg-surface text-text hover:border-ink'}`}>
+              {l} <span className={filter === f ? 'opacity-70' : 'text-muted'}>{counts[f]}</span>
             </Link>
           ))}
         </nav>
       </div>
 
-      <div className="grid items-start gap-6 xl:grid-cols-[1fr_320px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
         <div className="space-y-4">
           {sorted.length ? sorted.map(({ product: p, sizes }) => {
             const img = [...(p.product_images || [])].sort((a, b) => a.sort_order - b.sort_order)[0];
             return (
-              <article key={p.id} data-search={p.name.toLowerCase()} className="overflow-hidden rounded-xl border border-line bg-white">
+              <article key={p.id} data-search={p.name.toLowerCase()} className="overflow-hidden rounded-xl border border-line bg-surface">
                 <header className="flex items-center gap-4 border-b border-line bg-ivory/60 px-5 py-3.5">
                   <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-beige">
                     {img ? <Image src={img.url} alt="" fill sizes="48px" className="object-cover" /> : <span className="grid h-full place-items-center font-serif italic text-gold-deep">CL</span>}
@@ -129,7 +129,7 @@ export default async function InventoryPage({ searchParams }: Props) {
                     const state = !r.is_active ? 'hidden' : !r.track_inventory ? 'untracked' : r.stock === 0 ? 'out' : r.stock <= low ? 'low' : 'ok';
                     const barMax = Math.max(20, r.stock);
                     return (
-                      <li key={r.id} className={`grid items-center gap-4 px-5 py-4 lg:grid-cols-[150px_1fr_auto] ${!r.is_active ? 'opacity-60' : ''}`}>
+                      <li key={r.id} className={`grid grid-cols-[minmax(0,1fr)] items-center gap-4 px-5 py-4 lg:grid-cols-[150px_minmax(0,1fr)_auto] ${!r.is_active ? 'opacity-60' : ''}`}>
                         <div>
                           <p className="font-medium text-ink">{r.label || 'One size'}</p>
                           <p className="text-xs text-muted">{money(r.price_pesewas)}</p>
@@ -159,7 +159,7 @@ export default async function InventoryPage({ searchParams }: Props) {
                             <input type="hidden" name="variantId" value={r.id} />
                             <input type="hidden" name="return" value={here} />
                             {[1, 5, 10].map((n) => (
-                              <button key={n} name="quick" value={n} className="h-8 rounded-full border border-line px-2.5 text-xs text-text transition-colors hover:border-ink hover:bg-ink hover:text-ivory" title={`Add ${n} to stock`}>+{n}</button>
+                              <button key={n} name="quick" value={n} className="h-8 rounded-full border border-line px-2.5 text-xs text-text transition-colors hover:border-gold hover:bg-gold/10 hover:text-ink" title={`Add ${n} to stock`}>+{n}</button>
                             ))}
                           </form>
                           {/* set exact stock */}
@@ -168,10 +168,10 @@ export default async function InventoryPage({ searchParams }: Props) {
                             <input type="hidden" name="return" value={here} />
                             <input type="hidden" name="reason" value="adjustment" />
                             <label className="flex items-center gap-1.5 text-[.7rem] text-muted" title="Track stock for this size">
-                              <input type="checkbox" name="track" defaultChecked={r.track_inventory} className="accent-[#0F0D0B]" />Track
+                              <input type="checkbox" name="track" defaultChecked={r.track_inventory} className="accent-[#9C7C40]" />Track
                             </label>
-                            <input name="stock" type="number" min={0} max={100000} defaultValue={r.stock} aria-label={`Stock for ${p.name} ${r.label}`} className="h-7 w-16 rounded-full border border-line bg-white px-2 text-center text-sm outline-none focus:border-gold-deep" />
-                            <SubmitButton className="h-7 rounded-full bg-ink px-3 text-[.66rem] uppercase tracking-[.12em] text-ivory disabled:opacity-50">Set</SubmitButton>
+                            <input name="stock" type="number" min={0} max={100000} defaultValue={r.stock} aria-label={`Stock for ${p.name} ${r.label}`} className="h-7 w-16 rounded-full border border-line bg-surface px-2 text-center text-sm outline-none focus:border-gold-deep" />
+                            <SubmitButton className="h-7 rounded-full bg-gold px-3 text-[.66rem] uppercase tracking-[.12em] text-ink transition-colors hover:bg-gold-light disabled:opacity-50">Set</SubmitButton>
                           </form>
                           {/* out of stock / back in stock */}
                           {r.is_active && (state === 'out' ? (
@@ -210,12 +210,12 @@ export default async function InventoryPage({ searchParams }: Props) {
               </article>
             );
           }) : (
-            <p className="rounded-xl border border-line bg-white px-6 py-10 text-center text-sm text-muted">Nothing matches this filter.</p>
+            <p className="rounded-xl border border-line bg-surface px-6 py-10 text-center text-sm text-muted">Nothing matches this filter.</p>
           )}
         </div>
 
         {/* recent stock changes */}
-        <aside className="h-fit rounded-xl border border-line bg-white p-5 xl:sticky xl:top-6">
+        <aside className="h-fit rounded-xl border border-line bg-surface p-5 xl:sticky xl:top-24 xl:max-h-[calc(100vh-7.5rem)] xl:overflow-y-auto xl:overscroll-contain">
           <h2 className="mb-4 font-serif text-2xl text-ink">Recent changes</h2>
           {moves?.length ? (
             <ol className="space-y-3">
@@ -244,7 +244,7 @@ export default async function InventoryPage({ searchParams }: Props) {
 
 function Stat({ label, value, hint, tone }: { label: string; value: string; hint: string; tone?: 'warn' | 'bad' }) {
   return (
-    <div className="rounded-xl border border-line bg-white p-5">
+    <div className="rounded-xl border border-line bg-surface p-5">
       <p className="text-[.64rem] uppercase tracking-[.22em] text-muted">{label}</p>
       <p className={`mt-2 font-serif text-4xl leading-none ${tone === 'bad' ? 'text-danger' : tone === 'warn' ? 'text-gold-deep' : 'text-ink'}`}>{value}</p>
       <p className="mt-2 text-xs text-muted">{hint}</p>

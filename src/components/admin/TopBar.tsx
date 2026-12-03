@@ -24,7 +24,7 @@ export function TopBar({ today }: { today: Today }) {
       <nav aria-label="Breadcrumb" className="min-w-0">
         <ol className="flex items-center gap-1 text-sm">
           <li>
-            <Link href="/admin" className="flex items-center gap-2 rounded-full px-2.5 py-1.5 text-muted transition-colors hover:bg-white hover:text-ink">
+            <Link href="/admin" className="flex items-center gap-2 rounded-full px-2.5 py-1.5 text-muted transition-colors hover:bg-surface hover:text-ink">
               <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 10v9.5h13V10" /></svg>
               Admin
             </Link>
@@ -32,11 +32,11 @@ export function TopBar({ today }: { today: Today }) {
           <Chevron />
           {detail ? (
             <>
-              <li><Link href={`/admin/${parts[0]}`} className="rounded-full px-2.5 py-1.5 text-muted transition-colors hover:bg-white hover:text-ink">{section}</Link></li>
+              <li><Link href={`/admin/${parts[0]}`} className="rounded-full px-2.5 py-1.5 text-muted transition-colors hover:bg-surface hover:text-ink">{section}</Link></li>
               <Chevron />
-              <li aria-current="page" className="truncate rounded-full bg-white px-3 py-1.5 text-ink shadow-[0_1px_0_rgba(15,13,11,.04)] ring-1 ring-line">{detail}</li>
+              <li aria-current="page" className="truncate rounded-full bg-surface px-3 py-1.5 text-ink shadow-[0_1px_0_rgba(15,13,11,.04)] ring-1 ring-line">{detail}</li>
             </>
-          ) : <li aria-current="page" className="truncate rounded-full bg-white px-3 py-1.5 text-ink shadow-[0_1px_0_rgba(15,13,11,.04)] ring-1 ring-line">{section}</li>}
+          ) : <li aria-current="page" className="truncate rounded-full bg-surface px-3 py-1.5 text-ink shadow-[0_1px_0_rgba(15,13,11,.04)] ring-1 ring-line">{section}</li>}
         </ol>
       </nav>
 
@@ -63,7 +63,7 @@ function Chevron() {
 function Figure({ icon, value, label, good }: { icon: React.ReactNode; value: string; label: string; good?: boolean }) {
   return (
     <span className="flex items-center gap-2.5">
-      <span className={`flex h-8 w-8 items-center justify-center rounded-full ${good ? 'bg-[#1F7A4D]/10 text-[#1F7A4D]' : 'bg-gold/15 text-gold-deep'}`}>
+      <span className={`flex h-8 w-8 items-center justify-center rounded-full ${good ? 'bg-whatsapp/10 text-whatsapp' : 'bg-gold/15 text-gold-deep'}`}>
         <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{icon}</svg>
       </span>
       <span className="leading-tight">

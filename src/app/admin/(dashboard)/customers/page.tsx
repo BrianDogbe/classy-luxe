@@ -79,7 +79,7 @@ export default async function CustomersPage({ searchParams }: Props) {
         {(Object.keys(SORTS) as Sort[]).map((k) => (
           <Link key={k} href={`/admin/customers?${new URLSearchParams({ ...(term ? { q: term } : {}), ...(k !== 'recent' ? { sort: k } : {}) })}`}
             aria-current={sort === k ? 'page' : undefined}
-            className={`inline-flex shrink-0 items-center rounded-full border px-4 py-2 text-xs transition-colors ${sort === k ? 'border-ink bg-ink text-ivory' : 'border-line bg-white text-ink hover:border-ink'}`}>
+            className={`inline-flex shrink-0 items-center rounded-full border px-4 py-2 text-xs transition-colors ${sort === k ? 'border-gold bg-gold/15 font-medium text-ink' : 'border-line bg-surface text-ink hover:border-ink'}`}>
             {SORTS[k].label}
           </Link>
         ))}
@@ -87,7 +87,7 @@ export default async function CustomersPage({ searchParams }: Props) {
       </nav>
 
       {/* ── List ─────────────────────────────────────── */}
-      <section className="overflow-hidden rounded-xl border border-line bg-white">
+      <section className="overflow-hidden rounded-xl border border-line bg-surface">
         <div className="hidden grid-cols-[1.6fr_1.2fr_1fr_.7fr_1fr_1fr_auto] gap-4 border-b border-line bg-ivory px-5 py-3 text-[.64rem] uppercase tracking-[.18em] text-muted lg:grid">
           <span>Customer</span><span>Phone</span><span>Area</span><span>Orders</span><span>Total paid</span><span>Last order</span><span className="w-14" />
         </div>
@@ -95,7 +95,7 @@ export default async function CustomersPage({ searchParams }: Props) {
           {(data || []).map((c) => (
             <li key={c.id} data-search={`${c.full_name} ${c.phone} ${c.email || ''}`.toLowerCase()} className="grid items-center gap-x-4 gap-y-3 px-5 py-4 transition-colors hover:bg-ivory/60 sm:grid-cols-2 lg:grid-cols-[1.6fr_1.2fr_1fr_.7fr_1fr_1fr_auto]">
               <div className="flex min-w-0 items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink font-serif text-sm text-gold-light">{initials(c.full_name)}</span>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold/15 font-serif text-sm text-gold-deep">{initials(c.full_name)}</span>
                 <div className="min-w-0">
                   <p className="flex items-center gap-2">
                     <Link href={`/admin/customers/${c.id}`} className="truncate font-medium text-ink hover:text-gold-deep">{c.full_name}</Link>
@@ -128,9 +128,9 @@ export default async function CustomersPage({ searchParams }: Props) {
 
       {pages > 1 && (
         <nav className="flex items-center justify-between text-sm" aria-label="Pagination">
-          {page > 1 ? <Link href={href({ page: page - 1 })} className="rounded-full border border-line bg-white px-4 py-2 hover:border-ink">← Previous</Link> : <span />}
+          {page > 1 ? <Link href={href({ page: page - 1 })} className="rounded-full border border-line bg-surface px-4 py-2 hover:border-ink">← Previous</Link> : <span />}
           <span className="text-muted">Page {page} of {pages}</span>
-          {page < pages ? <Link href={href({ page: page + 1 })} className="rounded-full border border-line bg-white px-4 py-2 hover:border-ink">Next →</Link> : <span />}
+          {page < pages ? <Link href={href({ page: page + 1 })} className="rounded-full border border-line bg-surface px-4 py-2 hover:border-ink">Next →</Link> : <span />}
         </nav>
       )}
     </div>
@@ -139,10 +139,10 @@ export default async function CustomersPage({ searchParams }: Props) {
 
 function Stat({ label, value, hint, dark }: { label: string; value: string; hint: string; dark?: boolean }) {
   return (
-    <div className={`rounded-xl border p-5 ${dark ? 'border-ink bg-charcoal' : 'border-line bg-white'}`}>
-      <p className={`text-[.62rem] uppercase tracking-[.22em] ${dark ? 'text-gold' : 'text-muted'}`}>{label}</p>
-      <p className={`mt-2 font-serif text-[1.9rem] leading-none ${dark ? 'text-ivory' : 'text-ink'}`}>{value}</p>
-      <p className={`mt-2 truncate text-xs ${dark ? 'text-ivory/55' : 'text-muted'}`}>{hint}</p>
+    <div className={`rounded-xl border p-5 ${dark ? 'border-gold/40 bg-gold/5' : 'border-line bg-surface'}`}>
+      <p className={`text-[.62rem] uppercase tracking-[.22em] ${dark ? 'text-gold-deep' : 'text-muted'}`}>{label}</p>
+      <p className={`mt-2 font-serif text-[1.9rem] leading-none text-ink`}>{value}</p>
+      <p className={`mt-2 truncate text-xs text-muted`}>{hint}</p>
     </div>
   );
 }

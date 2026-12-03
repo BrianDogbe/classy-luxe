@@ -8,11 +8,11 @@ export function PlusIcon() {
   return <svg aria-hidden="true" viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>;
 }
 
-export const input = 'h-10 w-full border border-line bg-white px-3 text-sm text-ink outline-none focus:border-gold-deep';
-export const btn = 'inline-flex h-10 items-center justify-center gap-2 px-4 text-[.7rem] uppercase tracking-[.16em] transition disabled:opacity-50';
-export const btnDark = `${btn} bg-ink text-ivory hover:bg-charcoal-2`;
+export const input = 'h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm text-ink outline-none focus:border-gold-deep';
+export const btn = 'inline-flex h-10 items-center rounded-full justify-center gap-2 px-4 text-[.7rem] uppercase tracking-[.16em] transition disabled:opacity-50';
+export const btnDark = `${btn} bg-gold text-ink hover:bg-gold-light`;
 export const btnOutline = `${btn} border border-line text-ink hover:border-ink`;
-export const btnDanger = `${btn} border border-danger/40 text-danger hover:bg-danger hover:text-white`;
+export const btnDanger = `${btn} bg-danger text-white hover:bg-danger/85`;
 
 export function PageHead({ title, sub, action }: { title: string; sub?: string; action?: React.ReactNode }) {
   return (
@@ -29,14 +29,14 @@ export function PageHead({ title, sub, action }: { title: string; sub?: string; 
 export function Flash({ ok, error }: { ok?: string; error?: string }) {
   if (!ok && !error) return null;
   return (
-    <p role={error ? 'alert' : 'status'} className={`mb-6 border px-4 py-3 text-sm ${error ? 'border-danger/30 bg-danger/5 text-danger' : 'border-whatsapp/30 bg-whatsapp/5 text-whatsapp'}`}>
+    <p role={error ? 'alert' : 'status'} className={`mb-6 rounded-xl border px-4 py-3 text-sm ${error ? 'border-danger/30 bg-danger/5 text-danger' : 'border-whatsapp/30 bg-whatsapp/5 text-whatsapp'}`}>
       {error || ok}
     </p>
   );
 }
 
 export function Card({ children, className = '' }: { children: React.ReactNode; className?: string }) {
-  return <div className={`border border-line bg-white p-5 ${className}`}>{children}</div>;
+  return <div className={`rounded-2xl border border-line bg-surface p-5 ${className}`}>{children}</div>;
 }
 
 export function Badge({ children, tone = 'neutral' }: { children: React.ReactNode; tone?: 'neutral' | 'good' | 'warn' | 'bad' | 'gold' }) {
@@ -45,9 +45,9 @@ export function Badge({ children, tone = 'neutral' }: { children: React.ReactNod
     good: 'bg-whatsapp/10 text-whatsapp',
     warn: 'bg-gold/20 text-gold-deep',
     bad: 'bg-danger/10 text-danger',
-    gold: 'bg-ink text-gold-light'
+    gold: 'bg-gold/15 text-gold-deep'
   };
-  return <span className={`inline-block whitespace-nowrap px-2 py-0.5 text-[.68rem] uppercase tracking-[.12em] ${tones[tone]}`}>{children}</span>;
+  return <span className={`inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-[.68rem] uppercase tracking-[.12em] ${tones[tone]}`}>{children}</span>;
 }
 
 export function statusTone(s: string): 'neutral' | 'good' | 'warn' | 'bad' | 'gold' {

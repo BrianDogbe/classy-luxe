@@ -11,7 +11,7 @@ interface Initial {
   description: string; notes: string; badge: string; isActive: boolean; isFeatured: boolean; sortOrder: number; variants: VariantRow[];
 }
 
-const field = 'h-11 w-full rounded-lg border border-line bg-white px-3.5 text-sm text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-gold-deep';
+const field = 'h-11 w-full rounded-lg border border-line bg-surface px-3.5 text-sm text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-gold-deep';
 const lbl = 'block text-[.64rem] uppercase tracking-[.18em] text-muted';
 const BADGES = ['', 'Bestseller', 'New Arrival', 'Popular'];
 
@@ -46,7 +46,7 @@ export function ProductForm({ categories, product }: { categories: { id: string;
           </div>
           <div>
             <label className={lbl} htmlFor="slug">Web address</label>
-            <div className="mt-2 flex h-11 items-center overflow-hidden rounded-lg border border-line bg-white focus-within:border-gold-deep">
+            <div className="mt-2 flex h-11 items-center overflow-hidden rounded-lg border border-line bg-surface focus-within:border-gold-deep">
               <span className="border-r border-line bg-ivory px-3 text-xs text-muted">/product/</span>
               <input id="slug" name="slug" required className="h-full w-full bg-transparent px-3 text-sm text-ink outline-none" value={slug}
                 onChange={(e) => { setSlugTouched(true); setSlug(slugify(e.target.value)); }} />
@@ -93,7 +93,7 @@ export function ProductForm({ categories, product }: { categories: { id: string;
             <div key={v.id || `new-${i}`} className="grid grid-cols-2 items-center gap-2.5 rounded-lg bg-ivory/70 p-2.5 sm:grid-cols-[1fr_1fr_auto_auto]">
               <input aria-label="Size" placeholder="Size, e.g. 50ml" className={field} value={v.label} maxLength={40}
                 onChange={(e) => setVariant(i, { label: e.target.value })} />
-              <div className="flex h-11 items-center overflow-hidden rounded-lg border border-line bg-white focus-within:border-gold-deep">
+              <div className="flex h-11 items-center overflow-hidden rounded-lg border border-line bg-surface focus-within:border-gold-deep">
                 <span className="px-3 text-xs text-muted">GH₵</span>
                 <input aria-label="Price in cedis" type="number" min={0} step="0.01" required placeholder="0.00" value={v.price}
                   className="h-full w-full bg-transparent pr-3 text-sm text-ink outline-none" onChange={(e) => setVariant(i, { price: e.target.value })} />
@@ -126,7 +126,7 @@ export function ProductForm({ categories, product }: { categories: { id: string;
               <li key={p.url} className="relative aspect-[4/5] overflow-hidden rounded-lg bg-sand">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={p.url} alt={p.name} className="h-full w-full object-cover" />
-                {i === 0 && !product && <span className="absolute bottom-1 left-1 rounded-full bg-white/90 px-1.5 py-0.5 text-[.55rem] uppercase tracking-[.12em] text-gold-deep">Main</span>}
+                {i === 0 && !product && <span className="absolute bottom-1 left-1 rounded-full bg-surface/90 px-1.5 py-0.5 text-[.55rem] uppercase tracking-[.12em] text-gold-deep">Main</span>}
               </li>
             ))}
           </ul>
@@ -174,7 +174,7 @@ export function ProductForm({ categories, product }: { categories: { id: string;
 
 function Section({ n, title, hint, action, children }: { n: number; title: string; hint?: string; action?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <section className="rounded-xl border border-line bg-white p-5">
+    <section className="rounded-xl border border-line bg-surface p-5">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-start gap-3">
           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-gold/50 bg-gold/10 font-serif text-sm text-gold-deep">{n}</span>
@@ -195,7 +195,7 @@ function Choice({ name, value, defaultChecked, pill, children }: { name: string;
   return (
     <label className="cursor-pointer">
       <input type="radio" name={name} value={value} defaultChecked={defaultChecked} className="peer sr-only" />
-      <span className={`flex items-center justify-center border text-sm transition-colors peer-checked:border-gold peer-checked:bg-gold/15 peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-gold/50 ${pill ? 'h-9 rounded-full border-line px-4 text-xs' : 'h-11 rounded-lg border-line'} bg-white text-ink hover:border-gold`}>
+      <span className={`flex items-center justify-center border text-sm transition-colors peer-checked:border-gold peer-checked:bg-gold/15 peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-gold/50 ${pill ? 'h-9 rounded-full border-line px-4 text-xs' : 'h-11 rounded-lg border-line'} bg-surface text-ink hover:border-gold`}>
         {children}
       </span>
     </label>
@@ -216,10 +216,10 @@ function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (v: 
   return (
     <button type="button" role="switch" aria-checked={checked} onClick={() => onChange(!checked)}
       className="inline-flex shrink-0 items-center gap-2 px-1 text-xs text-muted">
-      <span className={`relative inline-block h-5 w-9 shrink-0 rounded-full transition-colors ${checked ? 'bg-[#1F7A4D]' : 'bg-line'}`}>
-        <span className={`absolute left-0.5 top-0.5 block h-4 w-4 rounded-full bg-white shadow transition-transform ${checked ? 'translate-x-4' : 'translate-x-0'}`} />
+      <span className={`relative inline-block h-5 w-9 shrink-0 rounded-full transition-colors ${checked ? 'bg-whatsapp' : 'bg-line'}`}>
+        <span className={`absolute left-0.5 top-0.5 block h-4 w-4 rounded-full bg-surface shadow transition-transform ${checked ? 'translate-x-4' : 'translate-x-0'}`} />
       </span>
-      <span className={checked ? 'text-[#1F7A4D]' : ''}>{label}</span>
+      <span className={checked ? 'text-whatsapp' : ''}>{label}</span>
     </button>
   );
 }

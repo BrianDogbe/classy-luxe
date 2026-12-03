@@ -38,8 +38,8 @@ export function Footer({ categories, settings: s }: { categories: Category[]; se
                 <li><WaLink>WhatsApp · {s.whatsappDisplay}</WaLink></li>
                 {s.phoneNumber && <li><a href={`tel:${s.phoneNumber}`}>Phone · {s.phoneDisplay || s.phoneNumber}</a></li>}
                 {s.email && <li><a href={`mailto:${s.email}`}>{s.email}</a></li>}
-                {s.instagramUrl && <li><a href={s.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram · {s.instagramHandle}</a></li>}
-                {s.snapchatHandle && <li>Snapchat · {s.snapchatHandle}</li>}
+                {s.instagramUrl && <li><a href={s.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram{s.instagramHandle ? ` · ${s.instagramHandle}` : ''}</a></li>}
+                {s.snapchatHandle && <li><a href={`https://www.snapchat.com/add/${String(s.snapchatHandle).replace(/^@/, '')}`} target="_blank" rel="noopener noreferrer">Snapchat · {s.snapchatHandle}</a></li>}
                 {s.tiktokUrl && <li><a href={s.tiktokUrl} target="_blank" rel="noopener noreferrer">TikTok</a></li>}
                 {s.facebookUrl && <li><a href={s.facebookUrl} target="_blank" rel="noopener noreferrer">Facebook</a></li>}
                 {s.addressLine1 && <li>{s.addressLine1}</li>}

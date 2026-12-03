@@ -110,7 +110,7 @@ export function SuggestSearch({ items, defaultValue = '', placeholder, ariaLabel
           onFocus={() => setOpen(true)}
           onBlur={() => setOpen(false)}
           onKeyDown={onKeyDown}
-          className="h-10 w-full rounded-full border border-line bg-white pl-10 pr-10 text-sm text-ink outline-none focus:border-gold-deep"
+          className="h-10 w-full rounded-full border border-line bg-surface pl-10 pr-10 text-sm text-ink outline-none focus:border-gold-deep"
         />
 
         {value.length > 0 && (
@@ -126,7 +126,7 @@ export function SuggestSearch({ items, defaultValue = '', placeholder, ariaLabel
         )}
 
         {show && (
-          <div className="absolute left-0 right-0 top-[calc(100%+6px)] z-40 overflow-hidden rounded-xl border border-line bg-white shadow-[0_18px_40px_rgba(15,13,11,.12)] sm:min-w-[22rem]">
+          <div className="absolute left-0 right-0 top-[calc(100%+6px)] z-40 overflow-hidden rounded-xl border border-line bg-surface shadow-[0_18px_40px_rgba(15,13,11,.12)] sm:min-w-[min(22rem,calc(100vw-2rem))]">
             {matches.length ? (
               <ul id={listId} role="listbox" aria-label="Suggestions" className="max-h-80 overflow-y-auto py-1.5">
                 {matches.map((m, i) => (

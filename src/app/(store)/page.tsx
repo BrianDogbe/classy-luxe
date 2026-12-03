@@ -20,7 +20,6 @@ const pic = pickImage;
 
 export default async function HomePage() {
   const { products, categories, settings: S } = await getCatalog();
-  const instagram = S.instagramUrl || '';
   const fromPrice = (c: Collection) => {
     const list = products.filter((p) => p.collection === c);
     return list.length ? { min: Math.min(...list.map(minPrice)), n: list.length } : null;
@@ -31,11 +30,10 @@ export default async function HomePage() {
   const featured = products.filter((p) => p.isFeatured && p.images.length);
   const heroMain = featured[0] ? pic(products, featured[0].slug, 0) : pic(products, 'club-de-nuit', 0);
   const heroInset = featured[1] ? pic(products, featured[1].slug, 1) : pic(products, 'shamoki', 1);
-  const social = products.filter((p) => p.images.length).slice(0, 6);
 
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'Store', name: S.businessName, slogan: S.tagline, url: publicEnv.siteUrl,
-    telephone: S.phoneNumber || undefined, openingHours: 'Mo-Sa 08:00-20:00', areaServed: 'Ghana', currenciesAccepted: 'GHS', sameAs: [instagram, S.tiktokUrl, S.facebookUrl].filter(Boolean),
+    telephone: S.phoneNumber || undefined, openingHours: 'Mo-Sa 08:00-20:00', areaServed: 'Ghana', currenciesAccepted: 'GHS', sameAs: [S.tiktokUrl, S.facebookUrl].filter(Boolean),
     address: { '@type': 'PostalAddress', streetAddress: 'Alhaji Lapaz', addressLocality: 'Accra', addressRegion: 'Greater Accra', addressCountry: 'GH' }
   };
 
@@ -213,27 +211,6 @@ export default async function HomePage() {
             <h2 className="h2 reveal d1" id="testiTitle">Voices of <em>elegance</em></h2>
           </header>
           <Testimonials />
-        </div>
-      </section>
-
-      {/* SOCIAL */}
-      <section className="section section-dark social" id="social" aria-labelledby="socialTitle">
-        <div className="container social-head">
-          <div>
-            <p className="eyebrow eyebrow-light reveal">Follow the Scent</p>
-            <h2 className="h2 reveal d1" id="socialTitle">Join us on <em>Instagram</em></h2>
-          </div>
-          <div className="social-links reveal d2">
-            <p>New arrivals, restocks and behind-the-scenes on Instagram &amp; Snapchat.</p>
-            {instagram && <a href={instagram} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-light">Follow {S.instagramHandle}</a>}
-          </div>
-        </div>
-        <div className="social-strip">
-          {social.map((p) => (
-            <a key={p.id} className="social-tile" href={instagram || '/shop'} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} on Instagram`}>
-              <ProductImage src={p.images[0].url} alt="" sizes="(max-width: 720px) 50vw, 17vw" dark />
-            </a>
-          ))}
         </div>
       </section>
 
