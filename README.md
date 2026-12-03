@@ -1,5 +1,7 @@
 Online store and business dashboard for **Classy Luxe**, a fragrance retailer in Alhaji Lapaz, Accra, Ghana.
 
+# Classy Luxe — The Scent of Elegance
+
 **Stack:** Next.js 15 (App Router) · TypeScript · React 19 · Tailwind CSS v4 · Framer Motion · Supabase (PostgreSQL, Auth, Storage) · Vercel · GitHub
 
 ## Screenshots
