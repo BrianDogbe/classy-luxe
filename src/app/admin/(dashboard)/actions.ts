@@ -364,10 +364,28 @@ export async function inviteAdmin(formData: FormData) {
   if (!email.success || !role.success) back('/admin/team', 'error', 'Enter a valid email and role');
   // Service role is required to create auth users; used only after the owner check above.
   const service = createServiceClient();
-  const { data, error } = await service.auth.admin.inviteUserByEmail(email.data, { redirectTo: `${publicEnv.siteUrl}/admin/login` });
-  if (error || !data.user) back('/admin/team', 'error', error?.message || 'Could not send the invitation');
-  const { error: insErr } = await service.from('admins').insert({ user_id: data.user.id, role: role.data, display_name: name, invited_by: user.id });
-  if (insErr) back('/admin/team', 'error', insErr.code === '23505' ? 'That person is already an admin.' : dbMessage(insErr));
+  // The email link opens /admin/welcome, where they choose their password
+  const redirectTo = `${publicEnv.siteUrl}/admin/welcome`;
+  let userId: string;
+  const { data, error } = await service.auth.admin.inviteUserByEmail(email.data, { redirectTo });
+  if (data?.user) {
+    userId = data.user.id;
+  } else if (error && /already.*registered|already exists/i.test(error.message)) {
+    // They have a login already (e.g. an earlier invite they never finished): send a fresh set-password link instead
+    const { data: link, error: linkErr } = await service.auth.admin.generateLink({ type: 'recovery', email: email.data, options: { redirectTo } });
+    if (linkErr || !link.user) back('/admin/team', 'error', linkErr?.message || 'Could not send the invitation');
+    if (link.user.id === user.id) back('/admin/team', 'error', 'That is your own account.');
+    const { error: sendErr } = await service.auth.resetPasswordForEmail(email.data, { redirectTo });
+    if (sendErr) back('/admin/team', 'error', sendErr.message);
+    userId = link.user.id;
+  } else {
+    back('/admin/team', 'error', error?.message || 'Could not send the invitation');
+  }
+  const { error: insErr } = await service.from('admins').upsert(
+    { user_id: userId, role: role.data, display_name: name, invited_by: user.id, is_active: true },
+    { onConflict: 'user_id' }
+  );
+  if (insErr) back('/admin/team', 'error', dbMessage(insErr));
   log.info('admin.invited', { role: role.data, by: user.id });
   back('/admin/team', 'ok', `Invitation sent to ${email.data}`);
 }
